@@ -153,3 +153,15 @@ footer{padding:40px var(--gutter) 26px;display:grid;grid-template-columns:minmax
 
 /* The Bixxville logo: the blackletter wordmark (brand guide 4.5), drawn in the page ink so it follows light, dark and the open menu */
 .mark-wm{display:block;width:108px;aspect-ratio:1050/338;background:currentColor;-webkit-mask:url(img/bixxville-wordmark.svg) left center/contain no-repeat;mask:url(img/bixxville-wordmark.svg) left center/contain no-repeat}
+
+/* The studio is one look, ink on bone. Dark mode no longer turns the top bar black over the bone page, so the tokens are held at their light values
+   in every theme, the silver dark-mode button becomes the ink button, and the sun/moon switch (which would now do nothing) is hidden. */
+:root,:root[data-theme="dark"],:root:not([data-theme="light"]){
+  --t-bg:#EEF1EC; --t-surface:#F6F8F4; --t-surface-strong:#FFFFFF;
+  --t-ink:#0b1a20; --t-text:#1c2b31; --t-muted:#4a5f66; --t-faint:#9fb0b2;
+  --t-line:#D3DEDD; --t-line-strong:#B9CBCB; --t-bar:rgba(238,241,236,.92); --t-shadow:0 10px 30px rgba(0,0,0,.06);
+  color-scheme:light;
+}
+html:root:root .btn.solid{background-image:none !important;background:var(--ink) !important;color:var(--bg) !important;border-color:var(--ink) !important}
+body{background-image:none !important;background-color:#EEF1EC !important}
+.t-theme{display:none !important}
