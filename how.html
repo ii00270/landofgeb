@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>How We Work — Bixxville</title>
+<meta name="description" content="Bixxville runs every job on its own custom Web3 system: break it down, put it in order, verify, settle.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Lora:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="tokens.css">
+<script>(function(){try{var t=localStorage.getItem('bx-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}})();</script>
+<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="studio.css">
+</head>
+<body>
+<header class="bar" id="bar">
+  <a class="mark" href="index.html" aria-label="Bixxville home"><span class="mark-glyph"></span>BIXXVILLE_</a>
+  <nav class="nav"></nav>
+  <div class="clock">ST. CROIX<br><b id="clock">—</b><br>AST (UTC-04:00)</div>
+  <a class="btn solid shop-link" href="https://landofgeb.net/shop.html">Shop <svg class="arrow" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 10 10 2M4 2h6v6"/></svg></a>
+</header>
+<svg class="svgdefs" aria-hidden="true" focusable="false"><defs>
+  <filter id="rough" x="-2%" y="-40%" width="104%" height="180%"><feTurbulence type="fractalNoise" baseFrequency="0.028 0.11" numOctaves="3" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="26" xChannelSelector="R" yChannelSelector="G"/></filter>
+  <filter id="rough2" x="-6%" y="-6%" width="112%" height="112%"><feTurbulence type="fractalNoise" baseFrequency="0.04 0.06" numOctaves="3" seed="9" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="14" xChannelSelector="R" yChannelSelector="G"/></filter>
+</defs></svg>
+<main class="ow" id="top">
+<div class="in"><div class="phead"><div class="lab">How we work</div><h1>How we work</h1><p class="lead">Every job runs on our own custom Web3 system. It is one of a kind, and it is built to work in any industry.</p></div></div>
+  <div class="in">
+    <section class="sec" style="padding-top:20px">
+      <div class="sh"><span class="no">The idea</span><span class="rule"></span></div>
+      <p class="lead">Web3, in plain words, means two things here. The record is signed, so anyone can check what was done and when. And the payment rule is written in code, so nobody has to take our word for it.</p>
+    </section>
+    <section class="sec" style="padding-top:20px">
+      <div class="sh"><span class="no">Four steps</span><span class="rule"></span></div>
+      <div class="steps4">
+        <div><b>1</b><h3>Break it down</h3><p>Every job becomes a list of checkpoints. Each one has an owner and an hour estimate before a price is named.</p></div>
+        <div><b>2</b><h3>Put it in order</h3><p>You see what waits on what, what can run at the same time, and which chain sets the finish date.</p></div>
+        <div><b>3</b><h3>Verify</h3><p>A checkpoint is done or not done, against a definition written before the work started.</p></div>
+        <div><b>4</b><h3>Settle</h3><p>Payment is released when a checkpoint is verified. The record is signed and cannot be quietly edited afterward.</p></div>
+      </div>
+    </section>
+    <section class="sec" style="padding-top:34px">
+      <div class="sh"><span class="no">Any industry</span><span class="rule"></span></div>
+      <p class="lead">The system does not care what the work is. If it has tasks, people and a date, it can be broken down, ordered, verified and settled. We use it for our own studio work, and for the business services at Land of Geb.</p>
+      <a class="b" href="https://landofgeb.net/about.html#powers">The full breakdown at Land of Geb &rarr;</a> <a class="b" href="https://landofgeb.net/services.html">Business services &rarr;</a>
+    </section>
+  </div>
+  <section class="knock" id="write">
+    <div class="in"><h2>Oh what<br>a vybe</h2><p>Collaborate, or go solo with us. Tell us the idea and we will write back.</p><a class="b solid" href="collaborate.html">Collaborate &rarr;</a></div>
+  </section>
+</main>
+<footer>
+  <div class="co"><b>Land of Geb, LLC</b><br>Registered in Pennsylvania.<br>Operating in Christiansted, St. Croix, U.S. Virgin Islands.<br>Local time: <span id="sysdate">—</span></div>
+  <div class="f-col"><h4>Bixxville</h4><a href="index.html">Home</a><a href="make.html">What we make</a><a href="how.html">How we work</a><a href="book.html">The book</a><a href="collaborate.html">Collaborate</a></div>
+  <div class="f-col"><h4>Also</h4><a href="https://landofgeb.net">Land of Geb: business services</a><a href="https://landofgeb.net/shop.html">Shop</a><a href="mailto:bixxville@proton.me">bixxville@proton.me</a></div>
+</footer>
+<div class="base"><span>Bixxville · St. Croix · U.S. Virgin Islands</span><span>© <span id="yr"></span> Land of Geb, LLC</span></div>
+<script src="site.js"></script>
+<script src="theme.js"></script>
+<script>
+(() => {
+  document.documentElement.setAttribute('data-theme','light');
+  const $ = id => document.getElementById(id);
+  const tick = () => { const t = gebTime(); $('clock').textContent = t.date + ', ' + t.time; $('sysdate').textContent = t.full; };
+  tick(); setInterval(tick, 15000); $('yr').textContent = gebTime().year;
+  const bar = $('bar');
+  addEventListener('scroll', () => { const d = document.documentElement; bar.style.setProperty('--progress', (scrollY / Math.max(1, d.scrollHeight - innerHeight) * 100) + '%'); }, { passive: true });
+})();
+</script>
+
+</body>
+</html>

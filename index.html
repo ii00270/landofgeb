@@ -2,178 +2,362 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>Bixxville — the operating system for organized work</title>
-<meta name="description" content="Bixxville is the system Land of Geb runs its work on. It breaks a job into checkpoints, puts them in order, and marks each one verified before anyone is paid. Land of Geb, LLC, Christiansted, St. Croix.">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bixxville — Oh What A Vybe</title>
+<meta name="description" content="Bixxville is a studio on St. Croix. We collaborate and make our own work: projects, workshops, galleries, food and education, with history, logic and reason.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=IBM+Plex+Mono:wght@300;400;500;600;700&family=Lora:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="bixx.css">
-<script>(function(){try{var t=localStorage.getItem('bx-theme');if(t)document.documentElement.setAttribute('data-theme',t)}catch(e){}})();</script>
-
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Lora:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="tokens.css">
+<script>(function(){try{var t=localStorage.getItem('bx-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}})();</script>
+<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="studio.css">
 </head>
 <body>
-
-<nav>
-  <a class="brand" href="index.html" aria-label="Bixxville home">
-    <svg class="glyph" viewBox="0 0 40 24" aria-hidden="true">
-      <polyline points="2,12 9,12 14,4 20,20 26,8 31,12 38,12" fill="none" stroke="var(--green)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
-    </svg>
-    <b>Bixxville</b>
-  </a>
-  <div class="navlinks">
-    <a href="about.html">About</a>
-    <a href="model.html">The Model</a>
-    <a href="contracting.html">Contracting</a>
-    <a href="network.html">The Network</a>
-  </div>
-  <div class="navactions">
-    <button class="themetog" id="themeTog" type="button" aria-label="Switch between light and dark" title="Switch theme">
-      <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.4M12 19v2.4M4.6 12H2.2M21.8 12h-2.4M6.5 6.5 4.8 4.8M19.2 19.2l-1.7-1.7M17.5 6.5l1.7-1.7M4.8 19.2l1.7-1.7"/></svg>
-      <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 14.4A8.4 8.4 0 0 1 9.6 3.8a8.6 8.6 0 1 0 10.6 10.6z"/></svg>
-    </button>
-    <button class="ham" id="hamBtn" aria-label="Open menu"><span></span><span></span></button>
-  </div>
-</nav>
-
-<div class="menu" id="menu" aria-hidden="true">
-  <button class="menuclose" id="menuClose" aria-label="Close menu"></button>
-  <a href="index.html"><span class="mi">00</span> Home</a>
-  <a href="about.html"><span class="mi">01</span> About</a>
-  <a href="model.html"><span class="mi">02</span> The Model</a>
-  <a href="contracting.html"><span class="mi">03</span> Contracting</a>
-  <a href="network.html"><span class="mi">04</span> The Network</a>
-  <a href="work.html"><span class="mi">05</span> Work with us</a>
-  <div class="mfoot">SCOPED <span>·</span> VERIFIED <span>·</span> SETTLED<br>Land of Geb, LLC — Christiansted, St. Croix, USVI</div>
-</div>
-
-<main>
-
-  <!-- HERO -->
-  <section class="scene hero">
-    <div class="wrap">
-      <div class="eyebrow rv">Bixxville &nbsp;·&nbsp; built by Land of Geb, LLC &nbsp;·&nbsp; Christiansted, St. Croix</div>
-      <h1 class="rv d1">Every job in order.<br><span class="g">Every checkpoint verified.</span></h1>
-      <p class="lead rv d2">Bixxville is the system Land of Geb runs its work on. It breaks a job into checkpoints, puts them in order, and marks each one verified before anyone is paid.</p>
-      <p class="lead rv d3"><b>Keeps critical operations running when demand surges and the network fails.</b></p>
-      <div class="spine rv d4">SCOPED <span>·</span> VERIFIED <span>·</span> SETTLED</div>
-    </div>
-  </section>
-
-  <!-- WHAT IT DOES -->
-  <section class="scene alt">
-    <div class="wrap">
-      <div class="eyebrow rv"><span class="n">01</span> &nbsp;— &nbsp;What it does</div>
-      <h2 class="rv d1">Three things,<br>in this <span class="g">order.</span></h2>
-      <div class="grid g3">
-        <div class="card rv d3">
-          <div class="ck">01 · Break it down</div>
-          <h3>Breaks the job down.</h3>
-          <p>Every job becomes a list of checkpoints, each with an owner and an hour estimate, before a price is named.</p>
-        </div>
-        <div class="card rv d3">
-          <div class="ck">02 · Put it in order</div>
-          <h3>Puts it in order.</h3>
-          <p>You see what waits on what, what can run at the same time, and which chain sets the finish date.</p>
-        </div>
-        <div class="card rv d4">
-          <div class="ck">03 · Verify</div>
-          <h3>Verifies before payment.</h3>
-          <p>A checkpoint is done or not done, against a definition written before the work started. It is paid only when verified.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- WHERE WE WORK -->
-  <section class="scene">
-    <div class="wrap">
-      <div class="eyebrow rv"><span class="n">02</span> &nbsp;— &nbsp;Where we're focused</div>
-      <h2 class="rv d1">Where we're focused.</h2>
-      <p class="lead rv d2">Three areas we are building for first. Our focus, not our limit. We are a new company and have not worked in them yet, so we claim no record there.</p>
-      <div class="grid g3">
-        <a class="card rv d3" href="https://landofgeb.net/services.html#readiness-decomposition">
-          <div class="ck">01</div>
-          <h3>Rescue and disaster recovery</h3>
-          <p>Putting crews, supplies and calls in order after a storm or a failure.</p>
-        </a>
-        <a class="card rv d3" href="https://landofgeb.net/services.html#readiness-decomposition">
-          <div class="ck">02</div>
-          <h3>Ports, distribution and logistics</h3>
-          <p>Keeping berths, cargo and trucks moving when volume spikes.</p>
-        </a>
-        <a class="card rv d4" href="https://landofgeb.net/services.html#readiness-decomposition">
-          <div class="ck">03</div>
-          <h3>Refineries</h3>
-          <p>Contractor crews and workforce planning for turnarounds and outages. Our focus there is the contractor and workforce side.</p>
-        </a>
-      </div>
-      <p class="body rv d5">The services are on <a href="https://landofgeb.net/services.html" style="color:inherit;text-decoration:underline;text-decoration-color:var(--hot);text-decoration-thickness:2px">landofgeb.net</a>. Start with a Readiness Decomposition: it shows where an operation breaks first.</p>
-    </div>
-  </section>
-
-  <!-- WHO IT IS FOR -->
-  <section class="scene alt">
-    <div class="wrap">
-      <div class="eyebrow rv"><span class="n">03</span> &nbsp;— &nbsp;Who it is for</div>
-      <h2 class="rv d1">Two ways <span class="g">in.</span></h2>
-      <div class="grid g2">
-        <a class="card rv d3" href="work.html">
-          <div class="ck">For organizations</div>
-          <h3>Bring a job and a deadline.</h3>
-          <p>You get the first steps and the order that matters, before anyone names a number.</p>
-          <span class="arr">Start an intake →</span>
-        </a>
-        <a class="card rv d3" href="network.html">
-          <div class="ck">For people who do the work</div>
-          <h3>Join the network.</h3>
-          <p>Take checkpoints that fit your skills, and get paid for verified work. You must be 18 or older.</p>
-          <span class="arr">See the network →</span>
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <!-- CTA -->
-  <section class="scene">
-    <div class="wrap">
-      <div class="grid">
-        <div class="ctabox rv">
-          <div class="eyebrow" style="margin-bottom:12px">Bring us a job</div>
-          <h2 style="font-size:clamp(26px,5.5vw,38px)">Have work that<br>needs running?</h2>
-          <p class="body" style="margin-top:8px">Tell us the goal and the deadline. We send back the first steps and the order that matters, before anyone talks about a number.</p>
-          <a class="biglink" href="work.html">Start an intake →</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-</main>
-
-<footer>
-  <div class="fwrap">
+<header class="bar" id="bar">
+  <a class="mark" href="index.html" aria-label="Bixxville home"><span class="mark-glyph"></span>BIXXVILLE_</a>
+  <nav class="nav"></nav>
+  <div class="clock">ST. CROIX<br><b id="clock">—</b><br>AST (UTC-04:00)</div>
+  <a class="btn solid shop-link" href="https://landofgeb.net/shop.html">Shop <svg class="arrow" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 10 10 2M4 2h6v6"/></svg></a>
+</header>
+<svg class="svgdefs" aria-hidden="true" focusable="false"><defs>
+  <filter id="rough" x="-2%" y="-40%" width="104%" height="180%"><feTurbulence type="fractalNoise" baseFrequency="0.028 0.11" numOctaves="3" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="26" xChannelSelector="R" yChannelSelector="G"/></filter>
+  <filter id="rough2" x="-6%" y="-6%" width="112%" height="112%"><feTurbulence type="fractalNoise" baseFrequency="0.04 0.06" numOctaves="3" seed="9" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="14" xChannelSelector="R" yChannelSelector="G"/></filter>
+</defs></svg>
+<main class="ow" id="top">
+  <div class="in"><div class="hero">
     <div>
-      <b>SCOPED <span class="sx">·</span> VERIFIED <span class="sx">·</span> SETTLED</b><br>
-      Land of Geb, LLC — Christiansted, St. Croix, USVI<br>
-      Bixxville OS v1.1 · <span class="sx">St. Croix to the world</span><br>
-      <span style="color:var(--gold);font-family:Lora,Georgia,serif;font-style:italic">We trust the math.</span>
+      <div class="lab">A studio · St. Croix</div>
+      <h1 class="bx">Bixxville</h1>
+      <div class="slogan"><i role="img" aria-label="OWAV"></i><span>Oh What A Vybe</span></div>
+      <p>We collaborate, and we make our own work. It becomes a project, a workshop, a gallery, food or education, always with history, logic and reason.</p>
+      <div class="btns"><a class="b solid" href="collaborate.html">Collaborate &rarr;</a><a class="b" href="book.html">The book</a></div>
     </div>
-    <div class="fnav">
-      <span class="ftitle">The system</span>
-      <a href="about.html">About</a>
-      <a href="model.html">The Model</a>
-      <a href="contracting.html">Contracting</a>
-      <a href="network.html">The Network</a>
-    </div>
-    <div class="fnav">
-      <span class="ftitle">Get started</span>
-      <a href="work.html">Work with us</a>
-      <a href="mailto:bixxville@proton.me">bixxville@proton.me</a>
-      <a href="https://landofgeb.net">landofgeb.net</a>
-    </div>
+    <div class="vert" aria-hidden="true"><span>History</span><span>Logic</span><span>Reason</span><span>Mystery</span><span>Science</span></div>
+  </div></div>
+  <div class="band">
+    <div class="scroller" id="scroller"><div class="stage" id="stage"><canvas id="scene" aria-hidden="true"></canvas></div></div>
+    <p class="hint">Drag the picture sideways to look around. Tap a place to go there.</p>
+    <div class="say" aria-live="polite"><i class="face"></i><div><b id="sayT">Oh What A Vybe</b><span id="sayD">Bixxville is a studio. Look around.</span></div></div>
+    <nav class="menu" aria-label="Places">
+      <a data-k="archive" href="book.html">The Archive</a>
+      <a data-k="workshop" href="make.html#workshop">The Workshop</a>
+      <a data-k="gallery" href="make.html#gallery">The Gallery</a>
+      <a data-k="knock" href="collaborate.html">Knock</a>
+    </nav>
   </div>
+  <div class="in">
+    <section class="sec">
+      <h2 class="pull">History, logic and reason. In everything we show.</h2>
+      <p class="lead">Our energy is ancient mystery and science. We bring the knowledge of the past into the present, and we build it, teach it, or have fun with it.</p>
+      <div class="tiles">
+        <a href="make.html"><span class="n">01</span><h3>What we make</h3><p>Projects, workshops, galleries, food and education.</p><span class="go2">Open &rarr;</span></a>
+        <a href="how.html"><span class="n">02</span><h3>How we work</h3><p>Our own custom Web3 system, from first checkpoint to payment.</p><span class="go2">Open &rarr;</span></a>
+        <a href="book.html"><span class="n">03</span><h3>The book</h3><p>Vonta Blaqq and the Stargate of Aye.</p><span class="go2">Open &rarr;</span></a>
+        <a href="collaborate.html"><span class="n">04</span><h3>Collaborate</h3><p>Bring an idea, or go solo with us.</p><span class="go2">Open &rarr;</span></a>
+      </div>
+    </section>
+  </div>
+  <section class="knock" id="write">
+    <div class="in"><h2>Oh what<br>a vybe</h2><p>Collaborate, or go solo with us. Tell us the idea and we will write back.</p><a class="b solid" href="collaborate.html">Collaborate &rarr;</a></div>
+  </section>
+</main>
+<footer>
+  <div class="co"><b>Land of Geb, LLC</b><br>Registered in Pennsylvania.<br>Operating in Christiansted, St. Croix, U.S. Virgin Islands.<br>Local time: <span id="sysdate">—</span></div>
+  <div class="f-col"><h4>Bixxville</h4><a href="index.html">Home</a><a href="make.html">What we make</a><a href="how.html">How we work</a><a href="book.html">The book</a><a href="collaborate.html">Collaborate</a></div>
+  <div class="f-col"><h4>Also</h4><a href="https://landofgeb.net">Land of Geb: business services</a><a href="https://landofgeb.net/shop.html">Shop</a><a href="mailto:bixxville@proton.me">bixxville@proton.me</a></div>
 </footer>
+<div class="base"><span>Bixxville · St. Croix · U.S. Virgin Islands</span><span>© <span id="yr"></span> Land of Geb, LLC</span></div>
+<script src="site.js"></script>
+<script src="theme.js"></script>
+<script>
+(() => {
+  document.documentElement.setAttribute('data-theme','light');
+  const $ = id => document.getElementById(id);
+  const tick = () => { const t = gebTime(); $('clock').textContent = t.date + ', ' + t.time; $('sysdate').textContent = t.full; };
+  tick(); setInterval(tick, 15000); $('yr').textContent = gebTime().year;
+  const bar = $('bar');
+  addEventListener('scroll', () => { const d = document.documentElement; bar.style.setProperty('--progress', (scrollY / Math.max(1, d.scrollHeight - innerHeight) * 100) + '%'); }, { passive: true });
+})();
+</script>
+<script>
+/* The lair at night, drawn in code: 480 x 200 "pixels", scaled up without smoothing.
+   A hideaway cut into the rock, looking out over the water: a city across the bay, a gate in the sea, a stone-stepped
+   pyramid on the far shore, a junk under a red sail. Inside: the archive, the workshop, the gallery and the door.
+   No image files. Palette: the draft OWAV ten (Paper, Blush, Coral, Rust, Ink, Abyss, Slate, Teal, Mist, Lemon). */
+(() => {
+  'use strict';
+  const W = 480, H = 200, HOR = 100;
+  const cv = document.getElementById('scene'), ctx = cv.getContext('2d');
+  cv.width = W; cv.height = H;
+  const bg = document.createElement('canvas'); bg.width = W; bg.height = H;      /* the view outside */
+  const fg = document.createElement('canvas'); fg.width = W; fg.height = H;      /* rock, floor and furniture */
+  let g = bg.getContext('2d');
 
-<script src="bixx.js"></script>
+  const R = (c, x, y, w, h, col) => { c.fillStyle = col; c.fillRect(Math.round(x), Math.round(y), Math.round(w), Math.round(h)); };
+  const BAY = [[0, 8, 2, 10], [12, 4, 14, 6], [3, 11, 1, 9], [15, 7, 13, 5]];
+  const dith = (x, y, t) => BAY[y & 3][x & 3] / 16 < t;
+  let seed = 41; const rnd = () => { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; };
+  const hyp = Math.hypot;
+  function line(c, x0, y0, x1, y1, col, th = 1) {
+    x0 |= 0; y0 |= 0; x1 |= 0; y1 |= 0;
+    const dx = Math.abs(x1 - x0), dy = -Math.abs(y1 - y0), sx = x0 < x1 ? 1 : -1, sy = y0 < y1 ? 1 : -1;
+    let e = dx + dy;
+    for (;;) { R(c, x0, y0, th, th, col); if (x0 === x1 && y0 === y1) break; const e2 = 2 * e; if (e2 >= dy) { e += dy; x0 += sx; } if (e2 <= dx) { e += dx; y0 += sy; } }
+  }
+  const PAL = { paper: '#F4E3CE', blush: '#EAB19D', coral: '#E86553', rust: '#8C4139', ink: '#221819', abyss: '#06273A', slate: '#225D75', teal: '#2A878F', mist: '#A8D2CB', lemon: '#F3E516' };
+
+  /* ── night sky ── */
+  const SKY = ['#020b13', '#03111b', '#05192a', '#072338', '#0a3146', '#10435a', '#17586c'];
+  for (let y = 0; y < HOR; y++) {
+    const t = y / (HOR - 1) * (SKY.length - 1), i = Math.min(SKY.length - 2, Math.floor(t)), f = t - i;
+    for (let x = 0; x < W; x++) R(g, x, y, 1, 1, dith(x, y, f) ? SKY[i + 1] : SKY[i]);
+  }
+  /* moon */
+  const MX = 322, MY = 48;
+  for (let y = MY - 46; y < MY + 46; y++) for (let x = MX - 46; x <= MX + 46; x++) {
+    const d = hyp(x - MX, y - MY);
+    if (d < 16) R(g, x, y, 1, 1, ((x - MX + 5) * (x - MX + 5) + (y - MY - 3) * (y - MY - 3) < 14) ? '#e2cfb2' : '#F4E3CE');
+    else if (d < 46) { const a = Math.pow(1 - (d - 16) / 30, 1.8) * 0.5; if (dith(x, y, a)) R(g, x, y, 1, 1, '#A8D2CB'); }
+  }
+  R(g, MX + 4, MY - 6, 3, 2, '#d9c7ab'); R(g, MX - 9, MY + 5, 4, 2, '#d9c7ab'); R(g, MX + 1, MY + 8, 2, 2, '#d9c7ab');
+  /* far hills, a slow band of haze */
+  const wave = (x, s) => 0.5 + 0.28 * Math.sin(x * 0.021 + s) + 0.16 * Math.sin(x * 0.057 + s * 2.1) + 0.06 * Math.sin(x * 0.19 + s * 3.7);
+  for (let x = 0; x < W; x++) { const top = Math.round(93 - 16 * wave(x, 3.3)); R(g, x, top, 1, HOR - top + 1, '#0a3146'); if (dith(x, top + 1, .5)) R(g, x, top, 1, 1, '#134a60'); }
+
+  /* ── the city across the bay (left) ── */
+  const NEON = [];   /* signs that reflect in the water: [x, colour] */
+  const towerX = 122;
+  let bx0 = 14;
+  while (bx0 < 190) {
+    const w = 8 + Math.floor(rnd() * 9), h = 14 + Math.floor(rnd() * 34), x = bx0;
+    if (x + w > towerX - 10 && x < towerX + 10) { bx0 = towerX + 10; continue; }
+    const back = rnd() < 0.4;
+    R(g, x, HOR - h, w, h, back ? '#07263a' : '#051a28');
+    for (let wy = HOR - h + 3; wy < HOR - 2; wy += 3) for (let wx = x + 1; wx < x + w - 1; wx += 3) { const r = rnd(); if (r < 0.22) R(g, wx, wy, 1, 2, r < 0.1 ? '#F3E516' : '#A8D2CB'); }
+    if (rnd() < 0.5 && h > 22) {
+      const col = [PAL.coral, PAL.lemon, PAL.mist, PAL.teal][Math.floor(rnd() * 4)], sh = 10 + Math.floor(rnd() * 8), sx = x + w - 3;
+      R(g, sx, HOR - h + 4, 3, sh, col);
+      for (let k = 0; k < sh; k += 3) if (rnd() < 0.6) R(g, sx, HOR - h + 4 + k, 3, 1, '#051a28');
+      NEON.push([sx + 1, col]);
+    }
+    bx0 += w + 1 + Math.floor(rnd() * 2);
+  }
+  /* the red-and-white tower */
+  for (let y = 46; y <= HOR; y++) { const k = (y - 46) / (HOR - 46), half = 1 + k * 10; const col = (Math.floor((y - 46) / 6) % 2) ? '#F4E3CE' : '#E86553'; R(g, towerX - half, y, 1, 1, col); R(g, towerX + half, y, 1, 1, col); }
+  [60, 74, 88].forEach(y => { const half = 1 + (y - 46) / (HOR - 46) * 10; R(g, towerX - half, y, half * 2 + 1, 1, '#E86553'); });
+  R(g, towerX - 4, 62, 9, 4, '#F4E3CE'); R(g, towerX - 6, 76, 13, 3, '#E86553'); R(g, towerX, 34, 1, 12, '#E86553');
+  NEON.push([towerX, PAL.coral]);
+
+  /* ── the stepped pyramid and palms (right) ── */
+  const PX = 420;
+  for (let i = 0; i < 6; i++) { const w = 62 - i * 9, y = HOR - 5 * (i + 1); R(g, PX - w / 2, y, w, 5, '#0b2c3f'); R(g, PX, y, w / 2, 5, '#071e2d'); R(g, PX - w / 2, y, w, 1, '#134a60'); }
+  for (let i = 0; i < 6; i++) { const y = HOR - 5 * (i + 1); R(g, PX - 3, y, 6, 5, '#16465c'); if (i % 2) { R(g, PX - 2, y + 2, 1, 1, '#F3E516'); R(g, PX + 1, y + 2, 1, 1, '#F3E516'); } }
+  R(g, PX - 9, HOR - 37, 18, 7, '#0d3347'); R(g, PX - 10, HOR - 38, 20, 2, '#134a60'); R(g, PX - 2, HOR - 35, 4, 5, '#ffd36b');
+  const PALM = '#031019';
+  [[376, HOR], [378, 86], [382, 76], [388, 70]].forEach((p, i, a) => { if (i) line(g, a[i - 1][0], a[i - 1][1], p[0], p[1], PALM, 2); });
+  [[-12, 5], [-7, -3], [0, -6], [8, -3], [13, 5], [-9, 10], [9, 10]].forEach(([dx, dy]) => line(g, 388, 70, 388 + dx, 70 + dy, PALM, 1));
+  [[452, HOR], [453, 88], [450, 80], [446, 74]].forEach((p, i, a) => { if (i) line(g, a[i - 1][0], a[i - 1][1], p[0], p[1], PALM, 2); });
+  [[-11, 5], [-6, -3], [0, -6], [7, -3], [11, 5], [-8, 9], [8, 9]].forEach(([dx, dy]) => line(g, 446, 74, 446 + dx, 74 + dy, PALM, 1));
+
+  /* ── sea ── */
+  const WAT = ['#134a60', '#0d3a4e', '#0a3146', '#072338', '#05192a', '#031019', '#020b13'];
+  for (let y = HOR; y < H; y++) {
+    const t = Math.pow((y - HOR) / (H - HOR), 0.8) * (WAT.length - 1), i = Math.min(WAT.length - 2, Math.floor(t)), f = t - i;
+    for (let x = 0; x < W; x++) R(g, x, y, 1, 1, dith(x, y, f) ? WAT[i + 1] : WAT[i]);
+  }
+  for (let k = 0; k < 300; k++) { const y = HOR + 2 + Math.floor(Math.pow(rnd(), 1.5) * (H - HOR - 4)), x = Math.floor(rnd() * W), len = 2 + Math.floor((y - HOR) / 14) + Math.floor(rnd() * 3); R(g, x, y, len, 1, y < HOR + 28 ? '#1d6078' : '#0f3f55'); }
+  /* the torii standing in the water */
+  const TXC = 226;
+  R(g, TXC - 12, 98, 3, 28, '#E86553'); R(g, TXC + 10, 98, 3, 28, '#E86553'); R(g, TXC - 12, 98, 1, 28, '#B84A3C'); R(g, TXC + 10, 98, 1, 28, '#B84A3C');
+  R(g, TXC - 18, 93, 38, 3, '#E86553'); R(g, TXC - 20, 91, 42, 2, '#E86553'); R(g, TXC - 21, 90, 4, 1, '#E86553'); R(g, TXC + 18, 90, 4, 1, '#E86553');
+  R(g, TXC - 14, 101, 30, 2, '#E86553'); R(g, TXC - 18, 96, 38, 1, '#8C4139'); R(g, TXC - 1, 96, 3, 5, '#8C4139');
+  for (let y = 127, k = 0; y < 146; y += 2, k++) { R(g, TXC - 12 + (k % 2), y, 3, 1, 'rgba(232,101,83,.5)'); R(g, TXC + 10 - (k % 2), y, 3, 1, 'rgba(232,101,83,.5)'); }
+
+  /* ═══ the lair: everything from here is in front ═══ */
+  g = fg.getContext('2d');
+  /* floor: dark wood */
+  for (let y = 148; y < H; y++) for (let x = 0; x < W; x++) R(g, x, y, 1, 1, (((x + (((y - 148) / 6) | 0) * 23) % 46) < 1) ? '#120c0c' : (((y - 148) % 6) === 0 ? '#150e0e' : '#1d1311'));
+  R(g, 0, 148, W, 1, '#4a3028'); R(g, 0, 149, W, 1, '#2f1f1a');
+  /* a rug of indigo with a coral border, like a tatami edge */
+  R(g, 150, 166, 190, 24, '#143f58'); R(g, 150, 166, 190, 1, '#E86553'); R(g, 150, 189, 190, 1, '#E86553'); R(g, 150, 166, 1, 24, '#E86553'); R(g, 339, 166, 1, 24, '#E86553');
+  for (let x = 160; x < 330; x += 14) { R(g, x, 172, 6, 1, '#2A878F'); R(g, x + 3, 178, 6, 1, '#2A878F'); R(g, x, 184, 6, 1, '#2A878F'); }
+  /* the rock around the opening */
+  const top = x => 12 + 8 * Math.sin(x * 0.04 + 1) + 5 * Math.sin(x * 0.13) + 3 * Math.sin(x * 0.31);
+  const stal = [[40, 14, 5], [96, 22, 6], [150, 12, 4], [188, 18, 5], [262, 24, 6], [300, 14, 4], [352, 20, 5], [410, 16, 5], [452, 24, 6]];
+  for (let x = 0; x < W; x++) {
+    let t = top(x); stal.forEach(([sx, len, w]) => { const d = Math.abs(x - sx); if (d < w) t += len * (1 - d / w); });
+    t = Math.round(t); R(g, x, 0, 1, t, '#03121b'); R(g, x, t, 1, 1, '#12384c'); if (dith(x, t - 2, .35)) R(g, x, t - 2, 1, 1, '#0a2433');
+  }
+  for (let y = 0; y < 150; y++) {
+    const lw = Math.round(30 - y * 0.12 + 4 * Math.sin(y * 0.09)), rw = Math.round(30 - y * 0.12 + 4 * Math.sin(y * 0.11 + 2));
+    R(g, 0, y, lw, 1, '#03121b'); R(g, lw, y, 1, 1, '#12384c'); R(g, W - rw, y, rw, 1, '#03121b'); R(g, W - rw - 1, y, 1, 1, '#12384c');
+  }
+  for (let k = 0; k < 160; k++) { const x = Math.floor(rnd() * W), y = Math.floor(rnd() * 40); if (g.getImageData(x, y, 1, 1).data[3] > 0) R(g, x, y, 2, 1, '#0a2433'); }
+
+  /* THE ARCHIVE (left): a tall cabinet of scrolls and books, Caribbean fretwork on top */
+  R(g, 30, 96, 58, 54, '#2a1810'); R(g, 32, 100, 54, 48, '#170d09');
+  for (let i = 0; i < 29; i++) { R(g, 30 + i * 2, 94 + (i % 2) * 2, 2, 3, PAL.coral); }
+  R(g, 30, 93, 58, 1, '#8C4139');
+  [108, 122, 136].forEach(y => R(g, 32, y, 54, 2, '#4a2f20'));
+  const SC = [PAL.paper, PAL.blush, PAL.mist, PAL.paper, PAL.lemon, PAL.blush];
+  [[100, 8], [114, 8], [128, 8], [141, 7]].forEach(([y0, h], row) => {
+    let x = 34; while (x < 82) {
+      const kind = (row + Math.floor(x / 5)) % 3, w = 4 + Math.floor(rnd() * 3), col = SC[(x + row) % SC.length];
+      if (kind === 0) { R(g, x, y0 + 1, w, h - 1, col); R(g, x, y0 + 1, 1, h - 1, 'rgba(0,0,0,.25)'); R(g, x + w - 2, y0 + 3, 1, 1, PAL.coral); }
+      else if (kind === 1) { R(g, x, y0 + h - 3, w + 3, 3, col); R(g, x + w + 3, y0 + h - 3, 1, 3, PAL.coral); }
+      else { R(g, x, y0, w, h, PAL.teal); R(g, x, y0 + 2, w, 1, PAL.lemon); }
+      x += w + 2;
+    }
+  });
+  R(g, 32, 148, 54, 2, '#4a2f20');
+  /* a stone head on top of the cabinet */
+  R(g, 54, 86, 10, 8, '#3a5a68'); R(g, 56, 82, 6, 4, '#3a5a68'); R(g, 57, 87, 2, 1, '#06273A'); R(g, 61, 87, 2, 1, '#06273A'); R(g, 58, 90, 4, 1, '#06273A');
+
+  /* THE WORKSHOP: pegboard of tools, a chalkboard with the maths, a bench with a pagoda half-built */
+  R(g, 98, 106, 72, 30, '#2a1810');
+  R(g, 100, 108, 32, 26, '#3a2a22'); for (let y = 111; y < 132; y += 5) for (let x = 103; x < 130; x += 5) R(g, x, y, 1, 1, '#1d1311');
+  line(g, 106, 112, 106, 124, PAL.mist); R(g, 103, 112, 7, 3, PAL.mist);                                  /* hammer */
+  line(g, 114, 112, 122, 126, PAL.mist); R(g, 113, 111, 4, 2, PAL.mist);                                  /* saw */
+  R(g, 124, 112, 2, 14, PAL.mist); R(g, 122, 112, 6, 2, PAL.mist);                                        /* chisel/wrench */
+  R(g, 106, 127, 14, 2, PAL.lemon); for (let x = 107; x < 120; x += 2) R(g, x, 126, 1, 1, PAL.lemon);    /* ruler */
+  R(g, 134, 108, 34, 26, '#6b4a33'); R(g, 136, 110, 30, 22, '#0f2a2a');
+  for (let a = 0; a < 40; a++) { const an = a / 40 * 6.283; R(g, 147 + Math.cos(an) * 6, 120 + Math.sin(an) * 6, 1, 1, PAL.mist); }  /* a circle */
+  line(g, 141, 128, 152, 114, PAL.paper); line(g, 152, 114, 161, 128, PAL.paper); line(g, 141, 128, 161, 128, PAL.paper); R(g, 153, 118, 5, 1, PAL.lemon); R(g, 138, 112, 8, 1, PAL.paper); R(g, 150, 112, 12, 1, PAL.paper);
+  R(g, 100, 138, 66, 3, '#5a3a28'); R(g, 100, 138, 66, 1, '#7a5438'); R(g, 102, 141, 3, 9, '#3a2418'); R(g, 161, 141, 3, 9, '#3a2418');
+  R(g, 106, 134, 14, 4, PAL.paper); line(g, 106, 135, 120, 135, PAL.slate);                                  /* blueprint */
+  R(g, 134, 131, 14, 7, '#6b4a33'); R(g, 136, 127, 10, 4, '#7a5438'); R(g, 138, 124, 6, 3, '#6b4a33');    /* the little pagoda, half-built */
+  R(g, 132, 130, 18, 1, PAL.coral); R(g, 134, 126, 14, 1, PAL.coral); R(g, 137, 123, 8, 1, PAL.coral);
+  R(g, 154, 134, 6, 4, '#8a6a43'); R(g, 155, 132, 4, 2, '#8a6a43');
+  R(g, 168, 142, 8, 8, '#3a2418'); R(g, 168, 142, 8, 2, '#5a3a28');                                         /* stool */
+
+  /* THE GALLERY: three plinths, three things, one light each */
+  const PL = [[270, 26, 18], [298, 18, 18], [326, 32, 18]];
+  PL.forEach(([x, h, w]) => { R(g, x, 150 - h, w, h, '#d8cbb4'); R(g, x, 150 - h, w, 2, '#f4efe4'); R(g, x + w - 3, 150 - h + 2, 3, h - 2, '#b4a68e'); });
+  /* a mask */ R(g, 275, 112, 9, 12, PAL.coral); R(g, 276, 111, 7, 1, PAL.coral); R(g, 277, 116, 2, 1, PAL.ink); R(g, 281, 116, 2, 1, PAL.ink); R(g, 279, 119, 3, 1, PAL.ink); R(g, 275, 112, 9, 2, PAL.lemon); R(g, 279, 124, 1, 1, PAL.coral);
+  /* a vase, indigo and white */ R(g, 303, 120, 8, 12, '#F4E3CE'); R(g, 302, 123, 10, 6, '#F4E3CE'); R(g, 305, 118, 4, 2, '#F4E3CE'); R(g, 303, 124, 8, 1, PAL.slate); R(g, 303, 127, 8, 1, PAL.slate); R(g, 305, 121, 4, 1, PAL.slate);
+  /* a small stepped stone */ for (let i = 0; i < 4; i++) { R(g, 328 + i, 114 + i * 3, 14 - i * 2, 3, i % 2 ? '#3a5a68' : '#40707f'); } R(g, 333, 111, 4, 3, '#40707f'); R(g, 334, 112, 2, 1, PAL.lemon);
+
+  /* THE DOOR (right): a lit paper door under a noren, a red lantern beside it */
+  R(g, 398, 100, 56, 50, '#2a1810'); R(g, 402, 104, 48, 46, '#ffd9a0');
+  for (let x = 402; x < 450; x += 8) R(g, x, 104, 1, 46, '#8a5a38'); for (let y = 104; y < 150; y += 9) R(g, 402, y, 48, 1, '#8a5a38');
+  R(g, 398, 100, 56, 4, '#5a3a28'); R(g, 398, 100, 56, 1, '#7a5438');
+  for (let i = 0; i < 6; i++) { R(g, 404 + i * 8, 104, 7, 14, '#143f58'); R(g, 404 + i * 8 + 3, 108, 1, 6, PAL.paper); R(g, 404 + i * 8 + 3, 110, 1, 1, PAL.paper); }
+  R(g, 396, 150, 60, 3, '#3a3a48');
+
+  /* ── motion ── */
+  const STARS = []; for (let k = 0; k < 70; k++) STARS.push({ x: 30 + Math.floor(rnd() * 420), y: 12 + Math.floor(rnd() * 70), ph: rnd() * 6.28, big: rnd() < 0.1 });
+  const FLY = []; for (let k = 0; k < 14; k++) FLY.push({ x: 60 + rnd() * 380, y: 104 + rnd() * 36, sp: 0.2 + rnd() * 0.5, ph: rnd() * 6.28 });
+  const LANT = [{ x: 64, y: 36 }, { x: 188, y: 42 }, { x: 296, y: 38 }, { x: 372, y: 34 }, { x: 436, y: 40 }];
+  const SIGN = { x: 215, y: 22, w: 56, h: 22 };
+  const GLY = { O: ['01110', '10001', '10001', '10001', '10001', '10001', '01110'], W: ['10001', '10001', '10001', '10101', '10101', '11011', '10001'], A: ['01110', '10001', '10001', '11111', '10001', '10001', '10001'], V: ['10001', '10001', '10001', '10001', '10001', '01010', '00100'] };
+  const SPOTS = {
+    archive:  { x: 26,  y: 80,  w: 66, h: 74, href: 'book.html',    label: 'The Archive' },
+    workshop: { x: 96,  y: 100, w: 76, h: 52, href: 'make.html#workshop',    label: 'The Workshop' },
+    gallery:  { x: 264, y: 106, w: 90, h: 46, href: 'make.html#gallery', label: 'The Gallery' },
+    knock:    { x: 394, y: 96,  w: 62, h: 58, href: 'collaborate.html',   label: 'Knock' },
+  };
+  const AV = { x: 230, tx: 230, face: 1, step: 0 };
+  const STAND = { archive: 100, workshop: 178, gallery: 314, knock: 388 };
+
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function dynamic(t) {
+    ctx.drawImage(bg, 0, 0);
+    STARS.forEach(s => { if (Math.sin(t * 1.5 + s.ph) > -0.3) { R(ctx, s.x, s.y, 1, 1, '#F4E3CE'); if (s.big) { R(ctx, s.x - 1, s.y, 3, 1, 'rgba(244,227,206,.5)'); R(ctx, s.x, s.y - 1, 1, 3, 'rgba(244,227,206,.5)'); } } });
+    /* the tower's light */
+    if (Math.sin(t * 2.4) > 0) { R(ctx, towerX - 1, 32, 3, 3, '#ff5a4a'); R(ctx, towerX - 2, 31, 5, 5, 'rgba(255,90,74,.35)'); }
+    /* moon path */
+    for (let y = HOR + 1; y < HOR + 46; y++) {
+      const k = y - HOR, w = 5 + k * 0.5, cx = MX + Math.sin(y * 0.5 + t * 1.6) * (0.6 + k * 0.04);
+      for (let x = 0; x < w; x += 2) if (Math.sin(x * 1.7 + y * 0.9 + t * 2.4) > 0.2 - (k / 46) * 0.5) R(ctx, cx - w / 2 + x, y, 2, 1, 'rgba(244,227,206,.8)');
+    }
+    /* neon on the water: wobbling streaks under every sign */
+    NEON.forEach(([x, col], n) => { for (let y = HOR + 2; y < HOR + 34; y += 2) { const off = Math.sin(y * 0.7 + t * 2 + n) * 1.6, a = 0.55 * (1 - (y - HOR) / 34); R(ctx, x + off - 1, y, 3, 1, col + Math.round(a * 255).toString(16).padStart(2, '0')); } });
+    /* the junk: battened red sail, a lantern at the stern */
+    const jy = 118 + Math.round(Math.sin(t * 1.3) * 1), jx = 156;
+    R(ctx, jx - 16, jy, 32, 3, '#2a1018'); R(ctx, jx - 13, jy + 3, 26, 2, '#1a0a10'); R(ctx, jx - 16, jy - 3, 3, 3, '#2a1018'); R(ctx, jx + 13, jy - 5, 3, 5, '#2a1018');
+    R(ctx, jx, jy - 30, 1, 30, '#120808');
+    for (let r = 0; r < 6; r++) { const y = jy - 28 + r * 4.4, w = 18 - Math.abs(r - 3) * 0.5; R(ctx, jx - w + 1, y, w - 1, 4, r % 2 ? '#E86553' : '#d95a49'); R(ctx, jx - w + 1, y + 4, w - 1, 1, '#8C4139'); }
+    R(ctx, jx + 14, jy - 8, 2, 3, '#F3E516');
+    for (let i = 0; i < 6; i++) R(ctx, jx - 12 + (i % 2), jy + 6 + i * 2, 24 - i * 3, 1, 'rgba(232,101,83,.25)');
+    /* fireflies over the water */
+    FLY.forEach(f => { const x = f.x + Math.sin(t * f.sp + f.ph) * 14, y = f.y + Math.sin(t * f.sp * 1.3 + f.ph) * 5, a = 0.35 + 0.65 * Math.max(0, Math.sin(t * 2.2 + f.ph)); R(ctx, x, y, 1, 1, `rgba(243,229,22,${a.toFixed(2)})`); });
+
+    ctx.drawImage(fg, 0, 0);
+
+    /* gallery: one soft light on each piece, breathing slowly */
+    PL.forEach(([x, h, w], n) => { const cx = x + w / 2, br = 0.06 + 0.025 * Math.sin(t * 1.1 + n); for (let y = 24; y < 150 - h; y++) { const half = (y - 24) * 0.1 + 1; R(ctx, cx - half, y, half * 2, 1, `rgba(243,229,22,${br.toFixed(3)})`); } R(ctx, cx - 4, 22, 8, 3, '#20262c'); R(ctx, cx - 2, 25, 4, 1, '#F3E516'); });
+    /* the door's warmth spills onto the floor */
+    for (let y = 150; y < 170; y++) { const a = 0.18 * (1 - (y - 150) / 20) * (0.9 + 0.1 * Math.sin(t * 3)); R(ctx, 402 - (y - 150) * 0.4, y, 48 + (y - 150) * 0.8, 1, `rgba(255,217,160,${a.toFixed(3)})`); }
+    /* the sign: OWAV in coral neon, with a flicker now and then */
+    R(ctx, SIGN.x, SIGN.y, SIGN.w, SIGN.h, '#0a1c28'); R(ctx, SIGN.x, SIGN.y, SIGN.w, 1, '#2f5f6f'); R(ctx, SIGN.x, SIGN.y + SIGN.h - 1, SIGN.w, 1, '#2f5f6f'); R(ctx, SIGN.x, SIGN.y, 1, SIGN.h, '#2f5f6f'); R(ctx, SIGN.x + SIGN.w - 1, SIGN.y, 1, SIGN.h, '#2f5f6f');
+    [SIGN.x + 6, SIGN.x + SIGN.w - 7].forEach(cx => { for (let y = 0; y < SIGN.y; y += 3) R(ctx, cx, y, 1, 2, '#2f5f6f'); });
+    const flick = Math.sin(t * 13) > 0.92 || Math.sin(t * 0.7) > 0.985;
+    'OWAV'.split('').forEach((ch, i) => {
+      const gx = SIGN.x + 5 + i * 13, gy = SIGN.y + 4, on = !(flick && i === 2);
+      GLY[ch].forEach((row, ry) => [...row].forEach((c, rx) => { if (c === '1') { R(ctx, gx + rx * 2, gy + ry * 2, 2, 2, on ? '#ff8a78' : '#5a2a28'); if (on) R(ctx, gx + rx * 2 - 1, gy + ry * 2 - 1, 4, 4, 'rgba(232,101,83,.14)'); } }));
+    });
+    /* paper lanterns on cords, swaying */
+    LANT.forEach((l, n) => {
+      const sw = Math.sin(t * 1.1 + n * 1.7) * 1.4, x = l.x + sw, fl = 0.85 + 0.15 * Math.sin(t * 6 + n * 2.1);
+      for (let y = -16; y <= 16; y++) for (let xx = -16; xx <= 16; xx++) { const d = hyp(xx, y); if (d < 16) { const a = Math.pow(1 - d / 16, 2) * 0.5 * fl; if (dith(x + xx | 0, l.y + y, a)) R(ctx, x + xx, l.y + y, 1, 1, '#f27a5a'); } }
+      line(ctx, l.x, 0, x, l.y - 7, '#2a1018');
+      R(ctx, x - 4, l.y - 7, 9, 2, '#1a0a10'); R(ctx, x - 5, l.y - 5, 11, 10, '#E86553'); R(ctx, x - 4, l.y + 5, 9, 1, '#d95a49'); R(ctx, x - 3, l.y + 6, 7, 1, '#1a0a10');
+      for (let k = 0; k < 4; k++) R(ctx, x - 5, l.y - 3 + k * 3, 11, 1, '#B84A3C'); R(ctx, x - 1, l.y - 2, 3, 5, '#fff0c0'); R(ctx, x - 2, l.y, 5, 1, '#F4E3CE');
+    });
+    /* the archive's lamp and the workbench lamp */
+    [[44, 76], [150, 104]].forEach(([lx, ly], n) => { const fl = 0.85 + 0.15 * Math.sin(t * 7 + n); for (let y = -12; y <= 12; y++) for (let x = -12; x <= 12; x++) { const d = hyp(x, y); if (d < 12) { const a = Math.pow(1 - d / 12, 2) * 0.5 * fl; if (dith(lx + x, ly + y, a)) R(ctx, lx + x, ly + y, 1, 1, '#ffb347'); } } R(ctx, lx - 1, ly - 2, 3, 4, '#2a1a10'); R(ctx, lx, ly - 1, 1, 2, '#fff0b0'); });
+
+    /* the visitor walks the floor to wherever you point */
+    const dx = AV.tx - AV.x; let walk = false;
+    if (Math.abs(dx) > 0.7) { AV.x += Math.sign(dx) * 0.9; AV.face = Math.sign(dx); AV.step += 0.35; walk = true; }
+    const ax = Math.round(AV.x), ay = 150 + (walk ? -Math.round(Math.abs(Math.sin(AV.step * 2))) : 0);
+    R(ctx, ax - 1, 163, 9, 1, 'rgba(0,0,0,.45)');
+    R(ctx, ax, ay, 7, 2, '#E86553'); R(ctx, ax + (AV.face > 0 ? 3 : 0), ay + 1, 4, 1, '#E86553');
+    R(ctx, ax + 1, ay + 2, 5, 3, '#e0b090'); R(ctx, ax, ay + 5, 7, 2, '#F3E516');
+    R(ctx, ax + 1, ay + 7, 5, 4, '#225D75'); R(ctx, ax + (AV.face > 0 ? 5 : -2), ay + 7, 3, 4, '#8b5a2b'); R(ctx, ax + 1, ay + 7, 5, 1, '#8b5a2b');
+    const lf = walk && Math.sin(AV.step * 3) > 0;
+    R(ctx, ax + 1, ay + 11, 2, 2 + (lf ? 0 : 1), '#06273A'); R(ctx, ax + 4, ay + 11, 2, 2 + (lf ? 1 : 0), '#06273A');
+  }
+
+  /* ── links laid over the picture ── */
+  const stage = document.getElementById('stage'), scroller = document.getElementById('scroller'), say = { t: document.getElementById('sayT'), d: document.getElementById('sayD') };
+  const TEXT = {
+    archive:  ['The Archive', 'Where the stories are kept: Vonta Blaqq and the Stargate of Aye.'],
+    workshop: ['The Workshop', 'Where ideas get built, taught, or just played with.'],
+    gallery:  ['The Gallery', 'Radical culture exhibits, loud or quiet.'],
+    knock:    ['Knock', 'Collaborate, or go solo with us. Write.'],
+  };
+  const DEFAULT = ['Oh What A Vybe', 'Bixxville is a studio. Look around.'];
+  const menu = [...document.querySelectorAll('.menu a')];
+  function focusPlace(k) {
+    const m = k ? TEXT[k] : DEFAULT; say.t.textContent = m[0]; say.d.textContent = m[1];
+    if (k) AV.tx = Math.max(40, Math.min(440, STAND[k]));
+    document.querySelectorAll('.spot').forEach(s => s.classList.toggle('on', s.dataset.k === k));
+    menu.forEach(a => a.classList.toggle('on', a.dataset.k === k));
+  }
+  Object.entries(SPOTS).forEach(([k, s]) => {
+    const a = document.createElement('a'); a.className = 'spot'; a.dataset.k = k; a.href = s.href;
+    a.setAttribute('aria-label', TEXT[k][0] + ': ' + TEXT[k][1]);
+    a.style.cssText = `left:${s.x / W * 100}%;top:${s.y / H * 100}%;width:${s.w / W * 100}%;height:${s.h / H * 100}%`;
+    a.innerHTML = `<span class="chip">${s.label}</span>`;
+    stage.appendChild(a);
+  });
+  document.querySelectorAll('.spot, .menu a').forEach(el => {
+    const k = el.dataset.k;
+    el.addEventListener('mouseenter', () => focusPlace(k)); el.addEventListener('focus', () => focusPlace(k));
+    el.addEventListener('mouseleave', () => focusPlace(null)); el.addEventListener('blur', () => focusPlace(null));
+  });
+  focusPlace(null);
+  const centre = () => { scroller.scrollLeft = Math.max(0, (230 / W) * stage.offsetWidth - scroller.clientWidth / 2); };
+  addEventListener('load', centre); centre();
+
+  let last = 0;
+  function frame(ms) { if (ms - last > 66) { last = ms; dynamic(ms / 1000); } if (!still) requestAnimationFrame(frame); }
+  dynamic(2.4);
+  if (!still) requestAnimationFrame(frame);
+})();
+
+</script>
 </body>
 </html>

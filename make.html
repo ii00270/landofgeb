@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>What We Make — Bixxville</title>
+<meta name="description" content="The five forms of Bixxville work: project, workshop, gallery, food and education.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Lora:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="tokens.css">
+<script>(function(){try{var t=localStorage.getItem('bx-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}})();</script>
+<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="studio.css">
+</head>
+<body>
+<header class="bar" id="bar">
+  <a class="mark" href="index.html" aria-label="Bixxville home"><span class="mark-glyph"></span>BIXXVILLE_</a>
+  <nav class="nav"></nav>
+  <div class="clock">ST. CROIX<br><b id="clock">—</b><br>AST (UTC-04:00)</div>
+  <a class="btn solid shop-link" href="https://landofgeb.net/shop.html">Shop <svg class="arrow" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 10 10 2M4 2h6v6"/></svg></a>
+</header>
+<svg class="svgdefs" aria-hidden="true" focusable="false"><defs>
+  <filter id="rough" x="-2%" y="-40%" width="104%" height="180%"><feTurbulence type="fractalNoise" baseFrequency="0.028 0.11" numOctaves="3" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="26" xChannelSelector="R" yChannelSelector="G"/></filter>
+  <filter id="rough2" x="-6%" y="-6%" width="112%" height="112%"><feTurbulence type="fractalNoise" baseFrequency="0.04 0.06" numOctaves="3" seed="9" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="14" xChannelSelector="R" yChannelSelector="G"/></filter>
+</defs></svg>
+<main class="ow" id="top">
+<div class="in"><div class="phead"><div class="lab">What we make</div><h1>What we make</h1><p class="lead">Collaborate with us, or go solo. Either way the work becomes one of five things.</p></div></div>
+  <div class="in">
+    <div class="item" id="project"><div class="k">A</div><div><h2>Project</h2><p>A piece of work with a start, a finish and a clear definition of done. We make it with a collaborator or on our own. Every project is recorded, and it turns into a story.</p></div></div>
+    <div class="item" id="workshop"><div class="k">B</div><div><h2>Workshop</h2><p>Learn it by making it. We start from the history and the logic, then build with our hands. People leave knowing why it works, not only how.</p></div></div>
+    <div class="item" id="gallery"><div class="k">C</div><div><h2>Gallery</h2><p>Radical culture exhibits, and quiet ones. A loud show is colour, sound and a crowd. A quiet show is one object, good light and time. Either way, the show says where its ideas came from.</p></div></div>
+    <div class="item" id="food"><div class="k">D</div><div><h2>Food</h2><p>The table as a showcase. A dish carries history, and it has logic: why these things belong together. We cook it, serve it and tell its story.</p></div></div>
+    <div class="item" id="education"><div class="k">E</div><div><h2>Education</h2><p>Old knowledge, taught with logic and reason. Classes, talks and guided builds for people who want to understand the past well enough to use it.</p></div></div>
+    <p class="status">Nothing here is on a calendar yet. When a project, show or class has a date, it goes on this page. <span class="tba">Dates to be announced</span></p>
+  </div>
+  <section class="knock" id="write">
+    <div class="in"><h2>Oh what<br>a vybe</h2><p>Collaborate, or go solo with us. Tell us the idea and we will write back.</p><a class="b solid" href="collaborate.html">Collaborate &rarr;</a></div>
+  </section>
+</main>
+<footer>
+  <div class="co"><b>Land of Geb, LLC</b><br>Registered in Pennsylvania.<br>Operating in Christiansted, St. Croix, U.S. Virgin Islands.<br>Local time: <span id="sysdate">—</span></div>
+  <div class="f-col"><h4>Bixxville</h4><a href="index.html">Home</a><a href="make.html">What we make</a><a href="how.html">How we work</a><a href="book.html">The book</a><a href="collaborate.html">Collaborate</a></div>
+  <div class="f-col"><h4>Also</h4><a href="https://landofgeb.net">Land of Geb: business services</a><a href="https://landofgeb.net/shop.html">Shop</a><a href="mailto:bixxville@proton.me">bixxville@proton.me</a></div>
+</footer>
+<div class="base"><span>Bixxville · St. Croix · U.S. Virgin Islands</span><span>© <span id="yr"></span> Land of Geb, LLC</span></div>
+<script src="site.js"></script>
+<script src="theme.js"></script>
+<script>
+(() => {
+  document.documentElement.setAttribute('data-theme','light');
+  const $ = id => document.getElementById(id);
+  const tick = () => { const t = gebTime(); $('clock').textContent = t.date + ', ' + t.time; $('sysdate').textContent = t.full; };
+  tick(); setInterval(tick, 15000); $('yr').textContent = gebTime().year;
+  const bar = $('bar');
+  addEventListener('scroll', () => { const d = document.documentElement; bar.style.setProperty('--progress', (scrollY / Math.max(1, d.scrollHeight - innerHeight) * 100) + '%'); }, { passive: true });
+})();
+</script>
+
+</body>
+</html>
