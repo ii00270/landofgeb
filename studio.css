@@ -150,3 +150,6 @@ footer{padding:40px var(--gutter) 26px;display:grid;grid-template-columns:minmax
 .base{display:flex;justify-content:space-between;gap:16px;padding:14px var(--gutter);border-top:1px solid var(--line);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--soft);background:var(--t-surface-strong)}
 
 @media (max-width:860px){footer{grid-template-columns:1fr}.base{flex-direction:column}}
+
+/* The Bixxville logo: the blackletter wordmark (brand guide 4.5), drawn in the page ink so it follows light, dark and the open menu */
+.mark-wm{display:block;width:108px;aspect-ratio:1050/338;background:currentColor;-webkit-mask:url(img/bixxville-wordmark.svg) left center/contain no-repeat;mask:url(img/bixxville-wordmark.svg) left center/contain no-repeat}
