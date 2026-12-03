@@ -1,0 +1,50 @@
+/* ==========================================================================
+   Bixxville Studio · zoom-out layer (draft, 3 Dec 2026)
+   "Zoom out a bit": the same page at about 85 percent. Type, buttons and spacing are smaller; the colours,
+   fonts, pictures and layout are unchanged. Loaded after studio.css on every page.
+   To undo it, delete the one <link> line to studio-zoom.css from a page (or the file).
+   ========================================================================== */
+
+/* body text */
+body{font-size:13.5px !important}
+.idx{font-size:11px !important}
+.hero p,.lead,.book p,.item p,.phead .lead{font-size:clamp(14px,1.45vw,16.5px) !important}
+.mode p,.three p,.cards5 p,.tiles p,.steps4 p,.status,.say span{font-size:13px !important}
+.knock p{font-size:14px !important}
+
+/* display headings: about 70 to 78 percent of before */
+.hero h1.bx{font-size:clamp(54px,11.4vw,152px) !important}
+h2.big{font-size:clamp(32px,6vw,78px) !important}
+.mode h3{font-size:clamp(38px,6vw,72px) !important}
+.three h3{font-size:clamp(28px,4vw,50px) !important}
+.knock h2{font-size:clamp(40px,8.2vw,106px) !important}
+.cards5 h3{font-size:clamp(24px,3.4vw,42px) !important}
+.pull{font-size:clamp(28px,4.9vw,68px) !important}
+.book h2{font-size:clamp(26px,4.5vw,62px) !important}
+.phead h1{font-size:clamp(42px,8.2vw,112px) !important}
+.tiles h3{font-size:clamp(24px,3.3vw,40px) !important}
+.item h2{font-size:clamp(28px,4.5vw,56px) !important}
+.steps4 h3{font-size:clamp(20px,2.7vw,32px) !important}
+
+/* the top bar */
+.bar{padding-top:9px !important;padding-bottom:9px !important;gap:20px !important}
+.mark{font-size:17px !important}
+.clock{font-size:11px !important}
+.burger{width:40px !important;height:40px !important}
+.btn{padding:11px 16px !important;font-size:11px !important;gap:12px !important}
+.b{padding:11px 16px !important;font-size:10.5px !important}
+.menu a{padding:9px 13px !important;font-size:10.5px !important}
+
+/* spacing */
+.hero{padding-top:clamp(26px,4.6vw,64px) !important;padding-bottom:clamp(20px,3vw,38px) !important}
+.band{padding-top:clamp(26px,3.8vw,48px) !important;padding-bottom:clamp(22px,3vw,40px) !important}
+.sec{padding-top:clamp(40px,5.4vw,76px) !important}
+.knock{margin-top:clamp(40px,5.4vw,76px) !important;padding-top:clamp(38px,5.4vw,72px) !important;padding-bottom:clamp(38px,5.4vw,72px) !important}
+.mode{padding:clamp(20px,2.4vw,30px) !important;min-height:184px !important}
+.book{padding:clamp(20px,3vw,36px) !important}
+.phead{padding-top:clamp(30px,5.4vw,72px) !important;padding-bottom:clamp(16px,2.4vw,30px) !important}
+.item{padding-top:clamp(20px,3vw,34px) !important;padding-bottom:clamp(20px,3vw,34px) !important}
+.three > div,.cards5 > div,.steps4 > div{padding-top:16px !important;padding-bottom:20px !important}
+.tiles a{padding-top:18px !important;padding-bottom:22px !important}
+footer{padding-top:30px !important;padding-bottom:20px !important;font-size:12px}
+.base{font-size:11px !important}
