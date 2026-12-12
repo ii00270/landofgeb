@@ -51,10 +51,10 @@
   --t-on-green:#FFFFFF;
 
   /* ── type ── */
-  --t-font-display:'Anton','Impact','Arial Narrow',sans-serif;   /* landofgeb.net, OS */
-  --t-font-mono:'IBM Plex Mono',ui-monospace,Menlo,monospace;   /* landofgeb.net, OS  (the brand kit lists Plex as retired: decision D2) */
-  --t-font-sans:'Poppins',system-ui,sans-serif;                  /* bixxville.xyz */
-  --t-font-serif:'Lora',Georgia,serif;                           /* bixxville.xyz taglines */
+  --t-font-display:'Hanken Grotesk','Impact','Arial Narrow',sans-serif;   /* landofgeb.net, OS */
+  --t-font-mono:'Hanken Grotesk',ui-monospace,Menlo,monospace;   /* landofgeb.net, OS  (the brand kit lists Plex as retired: decision D2) */
+  --t-font-sans:'Hanken Grotesk',system-ui,sans-serif;                  /* bixxville.xyz */
+  --t-font-serif:'Hanken Grotesk',Georgia,serif;                           /* bixxville.xyz taglines */
   --t-size-label:12px;       /* the smallest text anywhere (the brand kit allows 9px; too small to read in a hurry) */
   --t-size-small:13.5px;
   --t-size-body:15px;

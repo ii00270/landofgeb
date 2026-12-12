@@ -29,14 +29,14 @@ body.menu-open .bar .clock,body.menu-open .bar .clock b{color:var(--t-band-text)
 
 #menu{position:fixed;inset:0;z-index:60;background:var(--t-band);color:var(--t-band-ink);display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);
   clip-path:circle(0 at calc(100% - 52px) 40px);transition:clip-path .7s cubic-bezier(.7,0,.2,1);overflow-y:auto;
-  font-family:'IBM Plex Mono',ui-monospace,monospace}
+  font-family:'Hanken Grotesk',ui-monospace,monospace}
 body.menu-open #menu{clip-path:circle(150% at calc(100% - 52px) 40px)}
 #menu::before{content:'';position:absolute;inset:0;pointer-events:none;
   background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);background-size:44px 44px}
 .menu-links{padding:104px clamp(16px,4vw,48px) 36px;display:flex;flex-direction:column;justify-content:center;gap:2px;position:relative}
-.menu-links a{display:flex;align-items:baseline;gap:18px;font-family:'Anton','Impact',sans-serif;font-size:clamp(40px,min(7vw,10.5vh),104px);line-height:1;
+.menu-links a{display:flex;align-items:baseline;gap:18px;font-family:'Hanken Grotesk','Impact',sans-serif;font-size:clamp(40px,min(7vw,10.5vh),104px);line-height:1;
   text-transform:uppercase;color:var(--t-band-ink);opacity:0;transform:translateY(30px);transition:opacity .5s,transform .5s,color .2s;width:max-content;max-width:100%}
-.menu-links a small{font-family:'IBM Plex Mono',monospace;font-size:13px;color:var(--t-band-muted);letter-spacing:.08em;transform:translateY(-1.2em)}
+.menu-links a small{font-family:'Hanken Grotesk',monospace;font-size:13px;color:var(--t-band-muted);letter-spacing:.08em;transform:translateY(-1.2em)}
 .menu-links a:hover,.menu-links a[aria-current]{background:linear-gradient(90deg,#FFEA00,#FF7A1A 50%,#FF2D95);-webkit-background-clip:text;background-clip:text;color:transparent}
 body.menu-open .menu-links a{opacity:1;transform:none}
 .menu-side{padding:110px clamp(16px,4vw,48px) 40px;border-left:1px solid var(--t-band-line);display:flex;flex-direction:column;justify-content:space-between;gap:36px;position:relative;
@@ -64,17 +64,17 @@ body.menu-open .menu-side{opacity:1}
 
 /* ── Contact band — the bottom of every page ── */
 .contact{background:var(--t-band);color:var(--t-band-ink);padding:80px clamp(16px,4vw,48px) 72px;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);
-  gap:clamp(16px,4vw,48px);align-items:end;position:relative;overflow:hidden;font-family:'IBM Plex Mono',ui-monospace,monospace}
+  gap:clamp(16px,4vw,48px);align-items:end;position:relative;overflow:hidden;font-family:'Hanken Grotesk',ui-monospace,monospace}
 .contact::after{content:'';position:absolute;left:0;right:0;top:0;height:4px;background:linear-gradient(90deg,#FFEA00,#FF7A1A 50%,#FF2D95)}
 .contact .c-idx{font-size:12px;letter-spacing:.08em;color:var(--t-band-muted);margin-bottom:12px}
-.contact h2{font-family:'Anton','Impact',sans-serif;font-weight:400;font-size:clamp(64px,11vw,170px);line-height:.86;text-transform:uppercase}
+.contact h2{font-family:'Hanken Grotesk','Impact',sans-serif;font-weight:400;font-size:clamp(64px,11vw,170px);line-height:.86;text-transform:uppercase}
 .contact h2 span{background:linear-gradient(90deg,#FFEA00,#FF7A1A 50%,#FF2D95);-webkit-background-clip:text;background-clip:text;color:transparent}
 .contact p{font-size:15px;color:var(--t-band-text);line-height:1.65;max-width:440px;margin-bottom:22px}
 .c-mail{display:block;font-size:clamp(20px,2.6vw,30px);color:var(--t-band-ink);border-bottom:2px solid #FF2D95;padding-bottom:6px;margin-bottom:22px;word-break:break-all;width:max-content;max-width:100%}
 .c-mail:hover{border-color:#FFEA00}
 .c-row{display:flex;gap:12px;flex-wrap:wrap}
 .c-btn{display:inline-flex;align-items:center;gap:14px;padding:14px 20px;border:1px solid var(--t-band-ink);color:var(--t-band-ink);font-size:12px;font-weight:500;letter-spacing:.12em;
-  text-transform:uppercase;background:transparent;cursor:pointer;font-family:'IBM Plex Mono',monospace;transition:box-shadow .25s,background .25s,color .25s}
+  text-transform:uppercase;background:transparent;cursor:pointer;font-family:'Hanken Grotesk',monospace;transition:box-shadow .25s,background .25s,color .25s}
 .c-btn.solid{background:var(--t-band-ink);color:var(--t-band)}
 .c-btn:hover{box-shadow:4px 4px 0 #FF2D95,8px 8px 0 #FFEA00}
 .c-btn svg{width:12px;height:12px}
