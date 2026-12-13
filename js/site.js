@@ -1,0 +1,40 @@
+// Bixxville: today's date in the top strip, share buttons, project filter. No tracking, no libraries.
+(() => {
+  const d = document.getElementById('today');
+  if (d) {
+    const t = new Date();
+    d.textContent = t.toLocaleDateString('en-US', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+  }
+
+  const copy = async (text, btn, done) => {
+    try { await navigator.clipboard.writeText(text); }
+    catch (e) {
+      const ta = document.createElement('textarea'); ta.value = text; document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); } catch (_) {} ta.remove();
+    }
+    const old = btn.textContent; btn.textContent = done; setTimeout(() => (btn.textContent = old), 1800);
+  };
+
+  document.querySelectorAll('[data-copy-link]').forEach(b =>
+    b.addEventListener('click', () => copy(location.href.split('#')[0], b, 'Link copied')));
+  document.querySelectorAll('[data-copy-caption]').forEach(b =>
+    b.addEventListener('click', () => copy(document.getElementById('caption-text').textContent.trim(), b, 'Caption copied')));
+  document.querySelectorAll('[data-native-share]').forEach(b => {
+    if (!navigator.share) { b.hidden = true; return; }
+    b.addEventListener('click', () => navigator.share({ title: document.title, url: location.href.split('#')[0] }).catch(() => {}));
+  });
+
+  // project filter by kind
+  const chips = document.querySelectorAll('[data-kind]');
+  const rows = document.querySelectorAll('[data-row-kind]');
+  const none = document.getElementById('none');
+  const apply = k => {
+    let n = 0;
+    chips.forEach(c => c.setAttribute('aria-pressed', String(c.dataset.kind === k)));
+    rows.forEach(r => { const show = k === 'all' || r.dataset.rowKind === k; r.hidden = !show; if (show) n++; });
+    if (none) none.hidden = n > 0;
+    if (history.replaceState) history.replaceState(null, '', k === 'all' ? location.pathname : '#' + k);
+  };
+  chips.forEach(c => c.addEventListener('click', () => apply(c.dataset.kind)));
+  if (chips.length) apply((location.hash || '#all').slice(1) || 'all');
+})();
