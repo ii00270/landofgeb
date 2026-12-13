@@ -6,6 +6,25 @@
     d.textContent = t.toLocaleDateString('en-US', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
   }
 
+  // light / dark: follows the system until the reader chooses; the choice is remembered (bx-theme)
+  const root = document.documentElement;
+  const sysDark = () => matchMedia('(prefers-color-scheme: dark)').matches;
+  const current = () => root.getAttribute('data-theme') || (sysDark() ? 'dark' : 'light');
+  const label = () => {
+    document.querySelectorAll('.tlab').forEach(l => (l.textContent = current() === 'dark' ? 'Light' : 'Dark'));
+    document.querySelectorAll('[data-theme-toggle]').forEach(b => b.setAttribute('aria-label', current() === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'));
+    const m = document.querySelectorAll('meta[name=theme-color]');
+    m.forEach(x => x.removeAttribute('media')); m.forEach((x, i) => { if (i) x.remove(); });
+    if (m[0]) m[0].setAttribute('content', current() === 'dark' ? '#131211' : '#EDE9E0');
+  };
+  document.querySelectorAll('[data-theme-toggle]').forEach(b => b.addEventListener('click', () => {
+    const next = current() === 'dark' ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem('bx-theme', next); } catch (e) {}
+    label();
+  }));
+  label();
+
   const copy = async (text, btn, done) => {
     try { await navigator.clipboard.writeText(text); }
     catch (e) {
