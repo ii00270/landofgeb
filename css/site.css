@@ -43,9 +43,9 @@ a{color:inherit}
 .skip:focus{left:8px}
 
 /* ── OS-style menu bar (same bar as the Bixxville OS: wordmark + live dot on top, pill tabs below) ── */
-:root{--os:#1C7C4E}
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--os:#5FE0A0}}
-:root[data-theme=dark]{--os:#5FE0A0}
+:root{--os:#0F766E}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--os:#2DD4BF}}
+:root[data-theme=dark]{--os:#2DD4BF}
 .osbar{position:sticky;top:0;z-index:60;background:color-mix(in srgb,var(--paper) 92%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
 .ostop{border-bottom:1px solid var(--hair)}
 .ostop .wrap{display:flex;align-items:center;justify-content:space-between;min-height:52px}
