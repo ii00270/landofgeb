@@ -437,3 +437,19 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 .cosmos-cap span{display:block;font:400 12.5px/1.4 var(--mono);color:var(--soft);min-height:1.4em}
 .lead .cosmos-wrap{min-width:0}
 @media (max-width:860px){.cosmos{max-width:420px}}
+
+
+/* ── About page figures, 25 Dec 2026 ── */
+.afig{margin:clamp(14px,2.4vw,26px) auto;max-width:760px;color:var(--ink)}
+.afig svg{display:block;width:100%;height:auto;font-family:var(--display)}
+.afig figcaption{text-align:center;font:500 10.5px/1.4 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--soft);margin-top:6px}
+.afig .n{fill:var(--ink)}
+.afig .root{fill:var(--paper);stroke:var(--ink);stroke-width:2.2}
+.afig .grow line{stroke:var(--ink);stroke-linecap:round;fill:none}
+.aboutnote{font:400 13px/1.5 var(--serif);color:var(--soft);margin-top:12px}
+@media (prefers-reduced-motion:no-preference){
+  .afig .grow line{stroke-dasharray:1;stroke-dashoffset:1;animation:grow 1.1s ease forwards;animation-delay:calc(var(--d)*.55s)}
+  .afig .grow circle.n{opacity:0;animation:pop .5s ease forwards;animation-delay:calc(var(--d)*.55s + .9s)}
+}
+@keyframes grow{to{stroke-dashoffset:0}}
+@keyframes pop{to{opacity:1}}
