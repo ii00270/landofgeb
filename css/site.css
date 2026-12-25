@@ -382,3 +382,58 @@ a:hover .ph::before{opacity:.6}
 .body blockquote,.cap-box{border-image:linear-gradient(var(--os),var(--rust)) 1;border-image-width:0 0 0 3px}
 .tick svg:nth-of-type(1){fill:var(--os)}
 .tick svg:nth-of-type(2){fill:color-mix(in srgb,var(--os) 50%,var(--rust))}
+
+
+/* ── Black and white, in the Land of Geb look, 25 Dec 2026 ─────────────────────────────
+   White and black grounds, ink text, one typeface. The only colour is the thin Land of Geb
+   line (yellow, coral, teal). Buttons are solid ink, as on landofgeb.net. The star atlas sits
+   behind every page, from a different part of the engraving than landofgeb.net uses. */
+:root{
+  --paper:#FFFFFF; --paper2:#F2F2F0; --card:#FAFAF8;
+  --ink:#0A0A0A; --soft:#5A5A5A; --hair:rgba(10,10,10,.2);
+  --rust:#0A0A0A; --on-rust:#FFFFFF; --os:#0A0A0A;
+  --band:#0A0A0A; --on-band:#F5F5F2;
+  --grad:linear-gradient(90deg,#F3E516,#E86553 55%,#2A878F);
+  --atl:.10;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme=light]){
+    --paper:#131211; --paper2:#1C1A18; --card:#1A1816;
+    --ink:#F5F5F2; --soft:#A3A3A0; --hair:rgba(245,245,242,.2);
+    --rust:#F5F5F2; --on-rust:#0A0A0A; --os:#F5F5F2;
+    --band:#F5F5F2; --on-band:#0A0A0A; --atl:.14;
+  }
+}
+:root[data-theme=dark]{
+  --paper:#131211; --paper2:#1C1A18; --card:#1A1816;
+  --ink:#F5F5F2; --soft:#A3A3A0; --hair:rgba(245,245,242,.2);
+  --rust:#F5F5F2; --on-rust:#0A0A0A; --os:#F5F5F2;
+  --band:#F5F5F2; --on-band:#0A0A0A; --atl:.14;
+}
+.btn.rust,.ostab.cta,.sh-cartbtn .n{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.btn.rust:hover{background:transparent;border-color:var(--ink);color:var(--ink)}
+.ostab.cta:hover{color:var(--paper)}
+.ostab[aria-current=page]{border-color:var(--ink);background:transparent}
+.body blockquote,.cap-box{border-image:var(--grad) 1;border-image-width:0 0 0 3px}
+.kick::after{background:var(--grad)}
+.tick svg:nth-of-type(1),.tick svg:nth-of-type(2){fill:var(--ink)}
+.oslive i{box-shadow:none}
+.oswm{background:none;-webkit-background-clip:initial;background-clip:initial;color:var(--ink)}
+.ph i,.body hr::before{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.body a{text-decoration-color:var(--grad)}
+/* the star atlas, lower half of the engraving (Canis Major, the Unicorn, Orion) */
+body{position:relative}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:var(--ink);opacity:var(--atl);
+  -webkit-mask:url(/img/atlas-ink.webp) 50% 88%/cover no-repeat;mask:url(/img/atlas-ink.webp) 50% 88%/cover no-repeat}
+@media print{body::before{display:none !important}}
+
+/* ── The cosmos picture on the front page: no frame, only light on the page ── */
+.cosmos{width:100%;max-width:520px;margin-inline:auto;aspect-ratio:3/4;position:relative}
+.cosmos canvas{display:block;width:100%;height:100%;filter:invert(1);mix-blend-mode:multiply}
+:root[data-theme=dark] .cosmos canvas{filter:none;mix-blend-mode:screen}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .cosmos canvas{filter:none;mix-blend-mode:screen}}
+.cosmos-cap{text-align:center;margin:6px auto 0;max-width:520px}
+.cosmos-cap b{display:block;font:500 10.5px/1.4 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--ink)}
+.cosmos-cap span{display:block;font:400 12.5px/1.4 var(--mono);color:var(--soft);min-height:1.4em}
+.lead .cosmos-wrap{min-width:0}
+@media (max-width:860px){.cosmos{max-width:420px}}
