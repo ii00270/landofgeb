@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The record. · Bixxville</title>
-<meta name="description" content="Bixxville&#x27;s public record: every entry links to a public page on the chain.">
+<meta name="description" content="Bixxville&#x27;s public record of transactions: one line each, every entry opens on HashScan.">
 <link rel="canonical" href="https://www.bixxville.xyz/record.html">
 <link rel="alternate" type="application/rss+xml" title="Bixxville" href="/feed.xml">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
@@ -13,12 +13,12 @@
 <meta property="og:site_name" content="Bixxville">
 <meta property="og:type" content="website">
 <meta property="og:title" content="The record.">
-<meta property="og:description" content="Bixxville&#x27;s public record: every entry links to a public page on the chain.">
+<meta property="og:description" content="Bixxville&#x27;s public record of transactions: one line each, every entry opens on HashScan.">
 <meta property="og:url" content="https://www.bixxville.xyz/record.html">
 <meta property="og:image" content="https://www.bixxville.xyz/img/og-default.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="The record.">
-<meta name="twitter:description" content="Bixxville&#x27;s public record: every entry links to a public page on the chain.">
+<meta name="twitter:description" content="Bixxville&#x27;s public record of transactions: one line each, every entry opens on HashScan.">
 <meta name="twitter:image" content="https://www.bixxville.xyz/img/og-default.png">
 <meta name="theme-color" content="#FFFFFF">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -39,9 +39,14 @@
 
 <main id="main">
 <section class="wrap phead"><div class="kick">The record</div><h1>The record.</h1><p>Everything that has happened, in order, with proof you can check.</p></section>
-<section class="wrap pg"><p class="pgp">Every entry below is a real move on Hedera mainnet · Circle USDC. Each links to its own public page, so you can check it without asking us.</p>
-<div style="margin-top:14px"><div class="ledger"><table><thead><tr><th>Time</th><th>Entry</th><th>Amount</th><th>Proof</th></tr></thead><tbody><tr><td class="lt">2026-10-31 01:40 UTC</td><td class="lw"><b>Funded</b><span>Client funds the escrow</span></td><td class="la">$1.00</td><td class="lp"><a href="https://hashscan.io/mainnet/transaction/0x2a73be94b00229cf8073c782221a5545f8ac64775187f5870ce7bbe97d52296a" rel="noopener">Check it <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 10 10 2M4 2h6v6"/></svg></a></td></tr><tr><td class="lt">2026-10-31 06:34 UTC</td><td class="lw"><b>Delivered</b><span>Worker marks the work delivered</span></td><td class="la">&ndash;</td><td class="lp"><a href="https://hashscan.io/mainnet/transaction/0x1436762428b7ad7a9476ed533830247489026c21d9a94b61402488fd7c81f2ef" rel="noopener">Check it <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 10 10 2M4 2h6v6"/></svg></a></td></tr><tr><td class="lt">2026-10-31 12:15 UTC</td><td class="lw"><b>Paid</b><span>Worker is paid after the check and sign-off</span></td><td class="la">$0.75</td><td class="lp"><a href="https://hashscan.io/mainnet/transaction/0xb62ed396345a4176f21cc83f8398c91695c52c3fd774fba8697e033f8c218ef1" rel="noopener">Check it <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 10 10 2M4 2h6v6"/></svg></a></td></tr><tr><td class="lt">2026-10-31 12:16 UTC</td><td class="lw"><b>Reserve</b><span>Reserve released to the treasury</span></td><td class="la">$0.25</td><td class="lp"><a href="https://hashscan.io/mainnet/transaction/0x6bd7bce68fb76efa87336f88faedb42ec1e3bcaf4da95dd7fd5b2effa5e63b6c" rel="noopener">Check it <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 10 10 2M4 2h6v6"/></svg></a></td></tr></tbody></table></div></div>
-<div class="where"><div><b>How to check an entry</b><p>Press "Check it". You land on a public chain explorer page showing the time, the accounts and the amount. If it does not match this table, the table is wrong.</p></div><p class="fine">A test run with our own accounts, not a customer payment. The escrow contract has not had an outside audit.</p></div>
+<section class="wrap pg"><p class="pgp">The public record of every transaction. Each entry is a real move on Hedera mainnet · Circle USDC, on one line. Press a line to open it on HashScan, the public chain explorer, and check it without asking us.</p>
+<pre class="stamp" aria-label="Network document stamp">Bixxville Public Record
+System Date: 2026-12-27T16:06:00-04:00  UTC_OFF=&minus;4  Operational Standard: ISO 8601 / USC
+Entries: 4  Chain: Hedera mainnet · Circle USDC</pre>
+<div class="lg-find"><label for="lgq">Find an entry</label><input id="lgq" type="search" autocomplete="off" spellcheck="false" placeholder="Record number or transaction ID"></div>
+<div style="margin-top:10px"><div class="ledger" id="lg"><table><thead><tr><th>Time</th><th>Record no.</th><th>Entry</th><th>Amount</th><th>Transaction ID</th><th>Proof</th></tr></thead><tbody><tr class="lrow" data-href="https://hashscan.io/mainnet/transaction/0x2a73be94b00229cf8073c782221a5545f8ac64775187f5870ce7bbe97d52296a" data-q="r-0001 0x2a73be94b00229cf8073c782221a5545f8ac64775187f5870ce7bbe97d52296a funded client funds the escrow 2026-10-31 01:40"><td class="lt">2026-10-31 01:40 UTC</td><td class="ln">R-0001</td><td class="lw"><b>Funded</b><span>Client funds the escrow</span></td><td class="la">$1.00</td><td class="lx" title="0x2a73be94b00229cf8073c782221a5545f8ac64775187f5870ce7bbe97d52296a">0x2a73be&hellip;52296a</td><td class="lp"><a href="https://hashscan.io/mainnet/transaction/0x2a73be94b00229cf8073c782221a5545f8ac64775187f5870ce7bbe97d52296a" rel="noopener" aria-label="Check R-0001 on HashScan">HashScan <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 10 10 2M4 2h6v6"/></svg></a></td></tr><tr class="lrow" data-href="https://hashscan.io/mainnet/transaction/0x1436762428b7ad7a9476ed533830247489026c21d9a94b61402488fd7c81f2ef" data-q="r-0002 0x1436762428b7ad7a9476ed533830247489026c21d9a94b61402488fd7c81f2ef delivered worker marks the work delivered 2026-10-31 06:34"><td class="lt">2026-10-31 06:34 UTC</td><td class="ln">R-0002</td><td class="lw"><b>Delivered</b><span>Worker marks the work delivered</span></td><td class="la">&ndash;</td><td class="lx" title="0x1436762428b7ad7a9476ed533830247489026c21d9a94b61402488fd7c81f2ef">0x143676&hellip;81f2ef</td><td class="lp"><a href="https://hashscan.io/mainnet/transaction/0x1436762428b7ad7a9476ed533830247489026c21d9a94b61402488fd7c81f2ef" rel="noopener" aria-label="Check R-0002 on HashScan">HashScan <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 10 10 2M4 2h6v6"/></svg></a></td></tr><tr class="lrow" data-href="https://hashscan.io/mainnet/transaction/0xb62ed396345a4176f21cc83f8398c91695c52c3fd774fba8697e033f8c218ef1" data-q="r-0003 0xb62ed396345a4176f21cc83f8398c91695c52c3fd774fba8697e033f8c218ef1 paid worker is paid after the check and sign-off 2026-10-31 12:15"><td class="lt">2026-10-31 12:15 UTC</td><td class="ln">R-0003</td><td class="lw"><b>Paid</b><span>Worker is paid after the check and sign-off</span></td><td class="la">$0.75</td><td class="lx" title="0xb62ed396345a4176f21cc83f8398c91695c52c3fd774fba8697e033f8c218ef1">0xb62ed3&hellip;218ef1</td><td class="lp"><a href="https://hashscan.io/mainnet/transaction/0xb62ed396345a4176f21cc83f8398c91695c52c3fd774fba8697e033f8c218ef1" rel="noopener" aria-label="Check R-0003 on HashScan">HashScan <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 10 10 2M4 2h6v6"/></svg></a></td></tr><tr class="lrow" data-href="https://hashscan.io/mainnet/transaction/0x6bd7bce68fb76efa87336f88faedb42ec1e3bcaf4da95dd7fd5b2effa5e63b6c" data-q="r-0004 0x6bd7bce68fb76efa87336f88faedb42ec1e3bcaf4da95dd7fd5b2effa5e63b6c reserve reserve released to the treasury 2026-10-31 12:16"><td class="lt">2026-10-31 12:16 UTC</td><td class="ln">R-0004</td><td class="lw"><b>Reserve</b><span>Reserve released to the treasury</span></td><td class="la">$0.25</td><td class="lx" title="0x6bd7bce68fb76efa87336f88faedb42ec1e3bcaf4da95dd7fd5b2effa5e63b6c">0x6bd7bc&hellip;e63b6c</td><td class="lp"><a href="https://hashscan.io/mainnet/transaction/0x6bd7bce68fb76efa87336f88faedb42ec1e3bcaf4da95dd7fd5b2effa5e63b6c" rel="noopener" aria-label="Check R-0004 on HashScan">HashScan <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 10 10 2M4 2h6v6"/></svg></a></td></tr></tbody></table></div><p class="lg-none" id="lgNone" hidden>No entry matches. Check the record number or the transaction ID and try again.</p></div>
+<p class="lg-plan">Planned: with your own record number or BIX ID, you will be able to type it here and see your log. For now this page lists the entries that exist, and only those.</p>
+<div class="where"><div><b>How to check an entry</b><p>Press a line, or "HashScan". You land on a public chain explorer page showing the time, the accounts and the amount. If it does not match this table, the table is wrong.</p></div><p class="fine">A test run with our own accounts, not a customer payment. The escrow contract has not had an outside audit.</p></div>
 <div class="shead" style="margin-top:22px"><h2>Not on the record yet</h2></div>
 <p class="pgp none">Objectives, regions and collaborations are added here when they have a result, and not before.</p></section>
 </main>
@@ -55,6 +60,20 @@
   <div class="wrap fine"><span>Bixxville &middot; &copy; Land of Geb, LLC</span><span>Oh What A Vybe</span><span><a href="https://landofgeb.net" rel="noopener">Land of Geb</a></span><span>Star maps: Alexander Jamieson, A Celestial Atlas, 1822</span></div>
 </footer>
 <script src="/js/site.js" defer></script>
-
+<script>
+(function(){
+  var rows=[].slice.call(document.querySelectorAll('#lg tr.lrow')),q=document.getElementById('lgq'),none=document.getElementById('lgNone');
+  rows.forEach(function(r){
+    r.addEventListener('click',function(ev){ if(ev.target.closest('a')) return; window.open(r.getAttribute('data-href'),'_blank','noopener'); });
+  });
+  if(!q) return;
+  function f(){
+    var v=q.value.trim().toLowerCase(),n=0;
+    rows.forEach(function(r){ var m=!v||r.getAttribute('data-q').indexOf(v)>-1; r.hidden=!m; if(m) n++; });
+    none.hidden = n>0;
+  }
+  q.addEventListener('input',f);
+})();
+</script>
 </body>
 </html>
