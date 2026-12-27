@@ -15,7 +15,7 @@
     document.querySelectorAll('[data-theme-toggle]').forEach(b => b.setAttribute('aria-label', current() === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'));
     const m = document.querySelectorAll('meta[name=theme-color]');
     m.forEach(x => x.removeAttribute('media')); m.forEach((x, i) => { if (i) x.remove(); });
-    if (m[0]) m[0].setAttribute('content', current() === 'dark' ? '#131211' : '#EDE9E0');
+    if (m[0]) m[0].setAttribute('content', '#FFFFFF');
   };
   document.querySelectorAll('[data-theme-toggle]').forEach(b => b.addEventListener('click', () => {
     const next = current() === 'dark' ? 'light' : 'dark';

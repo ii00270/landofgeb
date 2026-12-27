@@ -453,3 +453,42 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 }
 @keyframes grow{to{stroke-dashoffset:0}}
 @keyframes pop{to{opacity:1}}
+
+
+/* ── Game home, 27 Dec 2026 ── */
+.pill{display:inline-block;font:600 10.5px/1 var(--display);letter-spacing:.12em;text-transform:uppercase;padding:5px 9px;border:1px solid var(--hair);border-radius:999px;color:var(--soft);white-space:nowrap}
+.pill.on{border-color:var(--ink);color:var(--ink)}
+.shead .pill{order:3}
+.regs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:3px solid var(--ink)}
+.reg{padding:12px clamp(10px,1.3vw,18px) 14px;border-left:1px solid var(--hair)}
+.reg:first-child{border-left:0;padding-left:0}
+.rtop{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:5px}
+.reg h3{font-size:clamp(19px,1.8vw,24px)}
+.reg p{margin:0;color:var(--soft);font-size:14.5px;line-height:1.45;max-width:34em}
+.obj{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:clamp(16px,3vw,36px);border-top:3px solid var(--ink);padding-top:12px}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.steps li{display:grid;grid-template-columns:34px 1fr;gap:10px;padding:9px 0;border-top:1px solid var(--hair)}
+.steps li:first-child{border-top:0;padding-top:0}
+.steps b{font:600 13px var(--mono);color:var(--soft);padding-top:3px}
+.steps h3{font-size:clamp(17px,1.5vw,20px);margin-bottom:2px}
+.steps p{margin:0;color:var(--soft);font-size:14.5px;line-height:1.45}
+.board{border:1px solid var(--hair);border-radius:10px;padding:14px 16px;align-self:start}
+.board .bh{font:500 10.5px/1.4 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--soft)}
+.board .bv{font:italic 400 20px/1.3 var(--serif);margin:6px 0}
+.board p{margin:0;color:var(--soft);font-size:13.5px;line-height:1.5}
+.collab{border-top:3px solid var(--ink);padding-top:12px;display:grid;gap:10px;justify-items:start;max-width:46em}
+.collab p{margin:0;color:var(--soft);font-size:15px;line-height:1.55}
+.collab .none,.storeline{font:italic 400 15px var(--serif);color:var(--soft)}
+.storeline{margin:0;border-top:3px solid var(--ink);padding-top:12px}
+@media (max-width:760px){.regs{grid-template-columns:1fr}.reg{border-left:0;padding-left:0;border-top:1px solid var(--hair)}.reg:first-child{border-top:0}.obj{grid-template-columns:1fr}}
+
+/* White only, 27 Dec 2026: no dark theme, no toggle */
+:root{color-scheme:light only}
+.theme{display:none !important}
+
+.kinds.k3{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:960px){.kinds.k3{grid-template-columns:1fr}.kinds.k3 .kind{border-left:0;padding-left:0;border-top:1px solid var(--hair)}.kinds.k3 .kind:first-child{border-top:0}}
+.pg{padding-bottom:clamp(24px,4vw,48px)}
+.pgp{margin:0;color:var(--soft);font-size:15px;line-height:1.55;max-width:44em}
+.pgp.none{font:italic 400 15px var(--serif)}
+.kind h3 a{text-decoration:none}.kind h3 a:hover{color:var(--rust)}
