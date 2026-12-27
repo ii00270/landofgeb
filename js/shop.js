@@ -24,7 +24,7 @@
   };
   const normalize = raw => raw.products.map(p => ({
     id: p.id, title: p.title, maker: p.vendor, type: category(p),
-    img: (p.images[0] || {}).src,
+    img: (p.images[0] || {}).src, imgs: p.images.map(i => i.src),
     lines: bullets(p.body_html),
     opts: p.options.filter(o => !(o.name === 'Title' && o.values.length === 1)).map(o => ({ name: o.name, pos: o.position, values: o.values })),
     variants: p.variants.map(v => ({ id: v.id, opt: [v.option1, v.option2, v.option3], price: +v.price, available: !!v.available, img: v.featured_image && v.featured_image.src }))
@@ -66,7 +66,8 @@
   };
   const valueOK = (p, o, val) => p.variants.some(v => v.available && v.opt[o.pos - 1] === val && matches(v, Object.fromEntries(Object.entries(sel[p.id]).filter(([pos]) => +pos !== o.pos))));
   const current = p => p.variants.find(v => p.opts.every(o => sel[p.id][o.pos] !== undefined) && chosen(p)(v));
-  const shownImg = p => { const v = p.variants.find(chosen(p)); return (v && v.img) || p.img; };
+  const view = {};
+  const shownImg = p => { if (view[p.id]) return view[p.id]; const v = p.variants.find(chosen(p)); return (v && v.img) || p.img; };
   const priceText = p => { const ps = p.variants.map(v => v.price); const lo = Math.min(...ps); return (lo === Math.max(...ps) ? '' : 'From ') + money(lo); };
   const variantLabel = v => v.opt.filter(x => x && x !== 'Default Title').join(' / ');
 
@@ -76,13 +77,22 @@
     $('sh-tools').innerHTML = types().map(t => `<button class="chip" type="button" aria-pressed="${t === filter}" data-f="${esc(t)}">${esc(t)}</button>`).join('') +
       `<span class="count">${n} item${n === 1 ? '' : 's'} · ${esc(source)}</span>`;
   };
-  const cardHTML = p => {
+  const colorsOf = p => { const o = p.opts.find(o => /colou?r/i.test(o.name)); return o ? o.values.length : 0; };
+  const tileHTML = p => {
+    const anyIn = p.variants.some(v => v.available);
+    const n = colorsOf(p);
+    return `<a class="sh-tile" href="#p-${p.id}" data-p="${p.id}">
+      <div class="sh-ph">${p.img ? `<img src="${esc(sized(p.img, 640))}" alt="${esc(p.title)}" width="640" height="640" loading="lazy">` : ''}${anyIn ? '' : '<span class="sh-tag">Sold out</span>'}</div>
+      <h3>${esc(p.title)}</h3><div class="sh-price">${priceText(p)}</div>${n > 1 ? `<div class="sh-sub">${n} colors</div>` : ''}</a>`;
+  };
+  const detailHTML = p => {
     const anyIn = p.variants.some(v => v.available);
     const img = shownImg(p);
-    return `<article class="sh-card" data-p="${p.id}">
-      <div class="sh-ph">${img ? `<img src="${esc(sized(img, 640))}" alt="${esc(p.title)}" width="640" height="640" loading="lazy">` : ''}${anyIn ? '' : '<span class="sh-tag">Sold out</span>'}</div>
+    const thumbs = (p.imgs || []).length > 1 ? `<div class="sh-thumbs">${p.imgs.slice(0, 8).map(s => `<button class="sh-thumb" type="button" data-s="${esc(s)}" aria-pressed="${s === img}"><img src="${esc(sized(s, 160))}" alt="" width="80" height="80" loading="lazy"></button>`).join('')}</div>` : '';
+    return `<article class="sh-det" data-p="${p.id}">
+      <div class="sh-dl"><div class="sh-ph">${img ? `<img src="${esc(sized(img, 1100))}" alt="${esc(p.title)}">` : ''}${anyIn ? '' : '<span class="sh-tag">Sold out</span>'}</div>${thumbs}</div>
       <div class="sh-info">
-        <h3>${esc(p.title)}</h3>
+        <h2>${esc(p.title)}</h2>
         <div class="sh-price">${priceText(p)}</div>
         ${p.opts.map(o => `<div class="sh-opt" role="group" aria-label="${esc(o.name)} for ${esc(p.title)}">
           <div class="lab">${esc(o.name)}${sel[p.id][o.pos] ? ': <b>' + esc(sel[p.id][o.pos]) + '</b>' : ''}</div>
@@ -90,13 +100,13 @@
         </div>`).join('')}
         <button class="btn rust sh-add" type="button" ${anyIn ? '' : 'disabled'}>${anyIn ? 'Add to bag' : 'Sold out'}</button>
         <div class="sh-note" data-msg aria-live="polite"></div>
-        ${p.lines.length ? `<details class="sh-more"><summary>Details</summary><ul>${p.lines.map(l => `<li>${esc(l)}</li>`).join('')}</ul></details>` : ''}
+        ${p.lines.length ? `<div class="sh-more"><h4>Description</h4><ul>${p.lines.map(l => `<li>${esc(l)}</li>`).join('')}</ul></div>` : ''}
       </div>
     </article>`;
   };
   const drawGrid = () => {
     const list = products.filter(p => filter === 'All' || p.type === filter);
-    $('sh-grid').innerHTML = list.length ? list.map(cardHTML).join('') : '<div class="sh-state">Nothing here yet.</div>';
+    $('sh-grid').innerHTML = list.length ? list.map(tileHTML).join('') : '<div class="sh-state">Nothing here yet.</div>';
   };
 
   const count = () => cart.reduce((n, l) => n + l.qty, 0);
@@ -124,16 +134,38 @@
     const b = e.target.closest('.chip'); if (!b) return;
     filter = b.dataset.f; drawTools(); drawGrid();
   });
+  let openId = null, lastTile = null;
+  const body = () => $('sh-pd-body');
+  const showDetail = id => {
+    const p = products.find(p => p.id === id); if (!p) return;
+    openId = id; body().innerHTML = detailHTML(p);
+    $('sh-pd').setAttribute('aria-hidden', 'false'); document.body.classList.add('pd-open');
+    $('sh-pd').scrollTop = 0; $('sh-pdx').focus();
+  };
+  const hideDetail = () => {
+    if (openId === null) return;
+    openId = null; $('sh-pd').setAttribute('aria-hidden', 'true'); document.body.classList.remove('pd-open');
+    if (lastTile) lastTile.focus();
+  };
+  const route = () => { const m = /^#p-(\d+)$/.exec(location.hash); m ? showDetail(+m[1]) : hideDetail(); };
+  addEventListener('hashchange', route);
   $('sh-grid').addEventListener('click', e => {
-    const card = e.target.closest('.sh-card'); if (!card) return;
+    const t = e.target.closest('.sh-tile'); if (!t) return;
+    lastTile = t;     // the link's own #p-id address opens it through hashchange, so Back closes it
+  });
+  $('sh-pdx').addEventListener('click', () => { /^#p-/.test(location.hash) && history.length > 1 ? history.back() : (history.replaceState(null, '', location.pathname + location.search), hideDetail()); });
+  $('sh-pd').addEventListener('click', e => {
+    const card = e.target.closest('.sh-det'); if (!card) return;
     const p = products.find(p => p.id === +card.dataset.p);
+    const th = e.target.closest('.sh-thumb');
+    if (th) { view[p.id] = th.dataset.s; body().innerHTML = detailHTML(p); return; }
     const sz = e.target.closest('.sh-size');
     if (sz) {
       const pos = +sz.dataset.o, val = sz.dataset.val;
       sel[p.id][pos] === val ? delete sel[p.id][pos] : (sel[p.id][pos] = val);
       p.opts.forEach(o => { const cur = sel[p.id][o.pos]; if (cur !== undefined && !p.variants.some(v => v.opt[o.pos - 1] === cur && matches(v, sel[p.id]))) delete sel[p.id][o.pos]; });
-      card.outerHTML = cardHTML(p);
-      const again = $('sh-grid').querySelector(`.sh-card[data-p="${p.id}"] .sh-size[data-o="${pos}"][data-val="${CSS.escape(val)}"]`);
+      view[p.id] = null; body().innerHTML = detailHTML(p);
+      const again = body().querySelector(`.sh-size[data-o="${pos}"][data-val="${CSS.escape(val)}"]`);
       if (again) again.focus();
       return;
     }
@@ -151,7 +183,7 @@
   $('sh-cartbtn').addEventListener('click', () => open(true));
   $('sh-close').addEventListener('click', () => open(false));
   $('sh-scrim').addEventListener('click', () => open(false));
-  addEventListener('keydown', e => { if (e.key === 'Escape' && document.body.classList.contains('cart-open')) open(false); });
+  addEventListener('keydown', e => { if (e.key !== 'Escape') return; if (document.body.classList.contains('cart-open')) open(false); else if (openId !== null) $('sh-pdx').click(); });
   $('sh-lines').addEventListener('click', e => {
     const row = e.target.closest('.sh-line'); if (!row) return;
     const vid = +row.dataset.v, l = cart.find(l => l.variantId === vid); if (!l) return;
@@ -168,7 +200,7 @@
   $('sh-grid').innerHTML = '<div class="sh-state">Loading the shop…</div>';
   loadProducts().then(list => {
     products = list; products.forEach(initSel);
-    drawTools(); drawGrid();
+    drawTools(); drawGrid(); route();
     cart = cart.filter(l => findVariant(l.variantId)); save(); drawCart();
   }).catch(() => {
     $('sh-grid').innerHTML = '<div class="sh-state">The shop could not be loaded right now. Please try again in a moment.</div>';

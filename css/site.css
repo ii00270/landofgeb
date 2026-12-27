@@ -571,3 +571,84 @@ html,body{max-width:100%;overflow-x:hidden}
 .shop-wrap .sh-size{border-width:1px;border-radius:6px;font-weight:500}
 .shop-wrap .shopnote{text-align:center;margin-inline:auto;font-size:13px}
 @media (max-width:560px){.shop-wrap .sh-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 12px}}
+
+/* ── Store tiles (grid shows photo, name, price; click for the full page), 27 Dec 2026 ── */
+.shop-top{padding-block:clamp(10px,2vw,22px) 0}
+.shop-top h1{font:700 clamp(20px,2.4vw,28px)/1 var(--display);letter-spacing:.06em;text-transform:uppercase}
+.shop-wrap .toolrow{justify-content:flex-start}
+.shop-wrap .sh-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(22px,3vw,40px) clamp(12px,1.6vw,22px)}
+.sh-tile{display:block;text-decoration:none;color:var(--ink)}
+.sh-tile .sh-ph{aspect-ratio:1/1;background:#F5F4F0;position:relative;overflow:hidden}
+.sh-tile .sh-ph img{width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply;transition:transform .25s}
+.sh-tile:hover .sh-ph img{transform:scale(1.03)}
+.sh-tile h3{font:700 14px/1.35 var(--display);letter-spacing:.04em;text-transform:uppercase;margin:12px 0 2px}
+.sh-tile .sh-price{font:400 14px var(--display)}
+.sh-tile .sh-sub{font:600 11px/1.3 var(--display);letter-spacing:.1em;text-transform:uppercase;color:var(--soft);margin-top:3px}
+.sh-tag{left:auto;right:10px;top:10px;background:#fff;color:var(--ink);border:1px solid var(--ink);border-radius:0;font:700 11px/1 var(--display);letter-spacing:.12em;padding:8px 12px}
+.sh-tile:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
+.sh-pd{position:fixed;inset:0;z-index:75;background:var(--paper);overflow:auto;display:none;padding-block:clamp(14px,2vw,26px) 80px}
+body.pd-open .sh-pd{display:block}
+body.pd-open{overflow:hidden}
+.sh-cartbtn{z-index:76}
+.sh-pdx{background:none;border:0;color:var(--ink);font:600 12px var(--display);letter-spacing:.1em;text-transform:uppercase;cursor:pointer;padding:6px 0;margin-bottom:12px}
+.sh-det{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(18px,4vw,56px);align-items:start}
+.sh-det .sh-ph{aspect-ratio:1/1;background:#F5F4F0;position:relative}
+.sh-det .sh-ph img{width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply}
+.sh-thumbs{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.sh-thumb{width:64px;height:64px;padding:0;border:1px solid var(--hair);background:#F5F4F0;cursor:pointer}
+.sh-thumb[aria-pressed=true]{border-color:var(--ink)}
+.sh-thumb img{width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply}
+.sh-det .sh-info{padding:0;gap:10px}
+.sh-det h2{font:700 clamp(20px,2.4vw,28px)/1.2 var(--display);letter-spacing:.03em;text-transform:uppercase}
+.sh-det .sh-price{font:400 18px var(--display)}
+.sh-det .sh-more{margin-top:10px;color:var(--soft);font-size:14.5px;line-height:1.55}
+.sh-det .sh-more h4{font:700 12px var(--display);letter-spacing:.12em;text-transform:uppercase;color:var(--ink);margin-bottom:6px}
+.sh-det .sh-more ul{margin:0 0 0 18px;padding:0}.sh-det .sh-more li{margin-bottom:5px}
+.sh-det .sh-info .btn{border-radius:0}
+@media (max-width:900px){.shop-wrap .sh-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:700px){.sh-det{grid-template-columns:1fr}}
+@media (max-width:560px){.shop-wrap .sh-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 12px}.sh-tile h3{font-size:13px}}
+
+/* ── Market board, 27 Dec 2026 ── */
+.mk{padding-block:clamp(4px,1vw,10px) clamp(8px,1.6vw,16px)}
+.mk-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));border:1px solid var(--ink);border-radius:12px;overflow:hidden;background:var(--paper)}
+.mk-c{display:grid;gap:3px;padding:12px 14px 11px;border-left:1px solid var(--hair)}
+.mk-c:first-child{border-left:0}
+.mk-n{font:600 11px/1.2 var(--display);letter-spacing:.14em;text-transform:uppercase;display:flex;flex-direction:column;gap:2px}
+.mk-n i{font:500 10px/1.2 var(--mono);letter-spacing:.06em;text-transform:none;color:var(--soft);font-style:normal}
+.mk-p{font:500 clamp(17px,1.7vw,22px)/1.1 var(--display);letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+.mk-d{font:600 11.5px/1 var(--display);letter-spacing:.04em;color:var(--soft);font-variant-numeric:tabular-nums}
+.mk-d.up{color:var(--ink)}
+.mk-d.dn{color:var(--soft)}
+.mk-grid.stale .mk-p{opacity:.55}
+.mk-foot{margin:8px 2px 0;color:var(--soft);font:400 12px/1.5 var(--serif);text-align:center}
+@media (max-width:900px){.mk-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.mk-c:nth-child(4){border-left:0}.mk-c:nth-child(n+4){border-top:1px solid var(--hair)}}
+@media (max-width:480px){.mk-c{padding:10px 10px 9px}.mk-p{font-size:17px}}
+.hero2 .deck.sub{font-size:clamp(14.5px,1.25vw,17px);margin-top:10px;color:var(--soft)}
+.hero2 .deck:not(.sub){font-size:clamp(18px,1.9vw,24px);color:var(--ink)}
+
+/* five prices; green up, red down (the arrow also says which way) */
+.mk-grid{grid-template-columns:repeat(5,minmax(0,1fr))}
+.mk-d.up{color:#0B8A3A}
+.mk-d.dn{color:#C62828}
+@media (max-width:900px){
+  .mk-grid{grid-template-columns:repeat(6,minmax(0,1fr))}
+  .mk-c{grid-column:span 2;border-left:1px solid var(--hair);border-top:0}
+  .mk-c:nth-child(4),.mk-c:nth-child(5){grid-column:span 3;border-top:1px solid var(--hair)}
+  .mk-c:nth-child(1),.mk-c:nth-child(4){border-left:0}
+}
+
+/* moving price ticker (replaces the static board) */
+.mk-tick{overflow:hidden;border-block:1px solid var(--ink);background:var(--paper)}
+.mk-tk{display:flex;width:max-content;padding:11px 0}
+.mk-i{display:inline-flex;align-items:baseline;gap:9px;padding-right:34px;margin-right:34px;border-right:1px solid var(--hair);white-space:nowrap}
+.mk-i b{font:700 11.5px/1 var(--display);letter-spacing:.14em;text-transform:uppercase}
+.mk-i .mk-p{font:500 16px/1 var(--display);font-style:normal;font-variant-numeric:tabular-nums}
+.mk-i .mk-d{font:600 12px/1 var(--display);font-style:normal}
+.mk-p.fu{animation:fu 1.6s ease-out}.mk-p.fd{animation:fd 1.6s ease-out}
+@keyframes fu{0%{color:#0B8A3A}100%{color:inherit}}
+@keyframes fd{0%{color:#C62828}100%{color:inherit}}
+.mk-tick.stale .mk-p{opacity:.55}
+@media (prefers-reduced-motion:no-preference){.mk-tk{animation:tk 60s linear infinite reverse}.mk-tick:hover .mk-tk{animation-play-state:paused}}
+@media (prefers-reduced-motion:reduce){.mk-tk{flex-wrap:wrap;width:auto;gap:10px 0;justify-content:center}.mk-i:nth-child(n+6){display:none}}
+.mk-foot{margin:8px 2px 0;color:var(--soft);font:400 12px/1.5 var(--serif);text-align:center}
