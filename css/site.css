@@ -935,3 +935,18 @@ body.pd-open{overflow:hidden}
   .tr-o{margin-top:-2px}
 }
 @media (prefers-reduced-motion:reduce){.tr{opacity:1;transform:none;animation:none}}
+
+/* ── Ledger on a phone: two tight lines per entry (27 Dec 2026) ── */
+@media (max-width:700px){
+  .ledger tr.lrow{display:flex;flex-wrap:wrap;align-items:baseline;gap:1px 9px;padding:7px 0;position:static}
+  .ledger tr.lrow td{display:block;padding:0;border:0;white-space:nowrap}
+  .ledger .ln{order:1;font-size:11.5px}
+  .ledger .lw{order:2;flex:1 1 calc(100% - 118px);min-width:0;max-width:none;width:auto;padding:0;overflow:hidden;text-overflow:ellipsis}
+  .ledger .lw b{font-size:14px;margin-right:7px}.ledger .lw span{font-size:12px}
+  .ledger .la{order:3;position:static;margin-left:auto;font-size:14px}
+  .ledger .lt{order:4;font-size:10.5px}
+  .ledger .lx{order:5;font-size:10.5px}
+  .ledger .lp{order:6;margin-left:auto}.ledger .lp a{font-size:10.5px}
+  .stamp{padding:8px 11px;font-size:10.5px}
+  .lg-find{margin-top:10px}.lg-plan{margin-top:8px}
+}
