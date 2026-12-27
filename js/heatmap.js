@@ -68,7 +68,7 @@
   root.innerHTML = `
     <div class="hm-top">
       <div class="hm-seg" role="group" aria-label="Measure">${Object.entries(MEASURE).map(([k, v]) => `<button type="button" data-m="${k}" aria-pressed="${k === measure}">${v[0]}</button>`).join('')}</div>
-      <div class="hm-play"><button type="button" id="hm-play" aria-label="Play through the weeks">&#9654; Play</button><input id="hm-week" type="range" min="1" max="${W}" value="1" aria-label="Week"><span id="hm-wk">Week 1</span></div>
+      <div class="hm-play"><button type="button" class="hm-step" id="hm-prev" aria-label="Previous week">&#8249;</button><button type="button" id="hm-play" aria-label="Play through the weeks">&#9654; Play</button><button type="button" class="hm-step" id="hm-next" aria-label="Next week">&#8250;</button><input id="hm-week" type="range" min="1" max="${W}" value="1" aria-label="Week"><span id="hm-wk">Week 1</span></div>
       <div class="hm-leg"><span>Idle</span><i></i><span>Peak</span></div>
     </div>
     <div class="hm-body"><div class="hm-wrap"><div class="hm-grid" id="hm-grid" role="grid" aria-label="Project heat map, example plan">
@@ -128,7 +128,8 @@
       <p class="y">${why}</p><p class="s">${esc(STEPS[r][2])}</p>`;
   };
   const column = c => { week = c; $$('.hm-c').forEach(b => b.classList.toggle('col', +b.dataset.c === c)); $$('.hm-bar,.hm-wl').forEach(el => el.classList.toggle('col', +el.dataset.w === c));
-    $('#hm-week').value = c + 1; $('#hm-wk').textContent = 'Week ' + (c + 1); };
+    $('#hm-week').value = c + 1; $('#hm-wk').textContent = 'Week ' + (c + 1);
+    $('#hm-prev').disabled = c <= 0; $('#hm-next').disabled = c >= W - 1; };
   const pick = (r, c) => { sel = [r, c]; column(c); card(); };
   const stop = () => { clearInterval(playing); playing = null; $('#hm-play').innerHTML = '&#9654; Play'; };
   const play = () => { if (playing) return stop(); let c = week >= W - 1 ? -1 : week;
@@ -140,6 +141,8 @@
     const b = e.target.closest('.hm-c'); if (b) { stop(); pick(+b.dataset.r, +b.dataset.c); return; }
     const l = e.target.closest('.hm-lab'); if (l) { stop(); pick(+l.dataset.r, sel[1]); return; }
     const t = e.target.closest('[data-t]'); if (t) { const k = byId[t.dataset.t]; stop(); pick(k.step, k.a - 1); $('#hm-grid').scrollIntoView({ block: 'center', behavior: 'smooth' }); return; }
+    if (e.target.closest('#hm-prev')) { stop(); if (week > 0) pick(sel[0], week - 1); return; }
+    if (e.target.closest('#hm-next')) { stop(); if (week < W - 1) pick(sel[0], week + 1); return; }
     if (e.target.closest('#hm-play')) play();
   });
   root.addEventListener('mouseover', e => { const b = e.target.closest('.hm-c'); if (b && !playing && matchMedia('(hover:hover)').matches) pick(+b.dataset.r, +b.dataset.c); });

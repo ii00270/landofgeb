@@ -950,3 +950,16 @@ body.pd-open{overflow:hidden}
   .stamp{padding:8px 11px;font-size:10.5px}
   .lg-find{margin-top:10px}.lg-plan{margin-top:8px}
 }
+
+/* ── manual step buttons: back / next one week ── */
+.hm-play .hm-step{min-width:0;width:30px;height:30px;padding:0;display:inline-flex;align-items:center;justify-content:center;background:#fff;color:#013B38;font:600 20px/1 var(--display);letter-spacing:0;border:1.5px solid #013B38}
+.hm-play .hm-step:hover:not(:disabled){background:#013B38;color:#F9F2D6}
+.hm-play .hm-step:disabled{opacity:.3;cursor:default}
+.hm-play .hm-step:focus-visible,.hm-play #hm-play:focus-visible{outline:2px solid #FF7A1A;outline-offset:2px}
+@media (max-width:700px){
+  .hm-top{row-gap:8px}
+  .hm-seg{width:100%}.hm-seg button{flex:1}
+  .hm-play{flex:1 1 100%;justify-content:flex-start}
+  .hm-play .hm-step{width:34px;height:34px}
+  .hm-leg{flex:1 1 100%;order:3;margin-left:0}
+}
