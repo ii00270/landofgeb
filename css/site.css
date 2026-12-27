@@ -779,3 +779,25 @@ body.pd-open{overflow:hidden}
   .hm-bar{height:18px}.hm-bar i{margin:0 3px;flex:1}
   .hm-info{flex:1 1 100%}
 }
+
+/* ── Objectives: six beats (27 Dec 2026) ── */
+.turn{border:1px solid var(--ink);border-radius:10px;padding:12px 14px;background:#fff}
+.tn-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+.tn-top button{border:1.5px solid #013B38;background:#157954;color:#fff;border-radius:999px;font:600 11px/1 var(--display);letter-spacing:.08em;text-transform:uppercase;padding:7px 14px;cursor:pointer;min-width:84px}
+.tn-hint{font:500 10.5px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--soft)}
+.tn-track{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px}
+.tn-track button{width:100%;display:flex;flex-direction:column;align-items:center;gap:5px;border:0;background:none;cursor:pointer;padding:4px 2px;color:var(--soft);font:600 11.5px/1.2 var(--display)}
+.tn-track i{font:600 12px/1 var(--mono);font-style:normal;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:#E6E7E8;color:#141416;transition:background .4s,color .4s,transform .3s}
+.tn-track button.done i{background:#157954;color:#fff}
+.tn-track button[aria-selected=true]{color:#013B38}
+.tn-track button[aria-selected=true] i{background:#013B38;color:#F9F2D6;transform:scale(1.18);box-shadow:0 0 0 3px #fff,0 0 0 4.5px #013B38}
+.tn-bar{height:4px;background:#E6E7E8;margin:8px 0 12px;border-radius:2px;overflow:hidden}
+.tn-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#FFEA00,#FF7A1A,#FF2D95);transition:width .7s cubic-bezier(.2,.8,.2,1)}
+.tn-card{background:#F1F2F2;border-radius:8px;padding:12px 14px;min-height:150px}
+.tn-card .k{font:600 10.5px/1.3 var(--display);letter-spacing:.14em;text-transform:uppercase;color:#013B38}
+.tn-card h3{margin:6px 0 4px;font:500 clamp(19px,2.6vw,24px)/1.2 var(--display);color:#141416}
+.tn-card p{margin:0 0 8px;font-size:14.5px;line-height:1.5;max-width:44em}
+.tn-rec{font-size:13px;color:#141416;border-top:1px solid #D6D9D8;padding-top:8px}
+.tn-rec b{font:600 10.5px var(--display);letter-spacing:.12em;text-transform:uppercase;color:#013B38;margin-right:8px}
+@media (max-width:700px){.tn-track button{font-size:10px}.tn-track i{width:24px;height:24px}.tn-card{min-height:190px}.tn-hint{display:none}}
+@media (prefers-reduced-motion:reduce){.tn-track i,.tn-bar i{transition:none}}

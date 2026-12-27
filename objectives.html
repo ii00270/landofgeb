@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Objectives. · Bixxville</title>
-<meta name="description" content="Bixxville has objectives, not work. Each has a start, a finish and a record.">
+<meta name="description" content="How a Bixxville objective works: ask, scope, fund, play, check, settle and file.">
 <link rel="canonical" href="https://www.bixxville.xyz/objectives.html">
 <link rel="alternate" type="application/rss+xml" title="Bixxville" href="/feed.xml">
 <link rel="icon" href="/favicon.ico" sizes="48x48">
@@ -13,12 +13,12 @@
 <meta property="og:site_name" content="Bixxville">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Objectives.">
-<meta property="og:description" content="Bixxville has objectives, not work. Each has a start, a finish and a record.">
+<meta property="og:description" content="How a Bixxville objective works: ask, scope, fund, play, check, settle and file.">
 <meta property="og:url" content="https://www.bixxville.xyz/objectives.html">
 <meta property="og:image" content="https://www.bixxville.xyz/img/og-default.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Objectives.">
-<meta name="twitter:description" content="Bixxville has objectives, not work. Each has a start, a finish and a record.">
+<meta name="twitter:description" content="How a Bixxville objective works: ask, scope, fund, play, check, settle and file.">
 <meta name="twitter:image" content="https://www.bixxville.xyz/img/og-default.png">
 <meta name="theme-color" content="#FFFFFF">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -38,12 +38,18 @@
 </header>
 
 <main id="main">
-<section class="wrap phead"><div class="kick">The game</div><h1>Objectives.</h1><p>There is no work here, only objectives. Each one has a start, a finish and a record.</p></section>
-<section class="wrap pg"><div class="shead"><h2>What an objective is</h2></div>
-<div class="kinds k3"><div class="kind"><h3>A start</h3><p>It begins when someone is named and the terms are written down.</p></div><div class="kind"><h3>A finish</h3><p>It ends when the result is checked. Not when someone says it is done.</p></div><div class="kind"><h3>A record</h3><p>What happened is filed in the record, the same way every time.</p></div></div>
-<div class="shead" style="margin-top:22px"><h2>Who carries them out</h2></div>
-<p class="pgp">OWAV is the team. Every member except apprentices carries out objectives. Apprentices learn alongside, and move up once the record shows they are ready.</p>
-<div class="shead" style="margin-top:22px"><h2>Objectives on the public record</h2></div>
+<section class="wrap phead"><div class="kick">The game</div><h1>Objectives.</h1><p>An objective is one turn of the game: six beats, the same every time, each one written down.</p></section>
+<section class="wrap pg"><div class="shead"><h2>One objective, start to finish</h2></div>
+<p class="pgp">An objective is one turn of the game. Every turn goes the same six beats, in the same order, and each beat leaves a line in the record. Tap a beat, or press play.</p>
+<div class="turn" id="turn" data-record="/record.html"><noscript><p class="fine">Turn on scripts to step through the six beats.</p></noscript></div>
+<div class="shead" style="margin-top:26px"><h2>Where the chance is</h2></div>
+<div class="kinds k3"><div class="kind"><h3>Not every turn finishes</h3><p>Some objectives are late, some change, some fail. The record keeps all of them, not only the wins.</p></div><div class="kind"><h3>The odds come from the record</h3><p>The more turns are on the record, the better anyone can read how likely the next one is to finish on time and on budget.</p></div><div class="kind"><h3>We do not quote odds yet</h3><p>There are very few entries today, so we say so instead of guessing.</p></div></div>
+<div class="shead" style="margin-top:26px"><h2>Who plays</h2></div>
+<p class="pgp">OWAV is the team. Every member except apprentices carries out objectives. Apprentices learn alongside, and move up once the record shows they are ready. The one who checks a result is never the one who did it.</p>
+<div class="shead" style="margin-top:26px"><h2>The beats are already on the record</h2></div>
+<p class="pgp">Beats three, five and six were run once for real, on 31 Oct 2026, as a one-dollar test of the escrow: funded, delivered, paid, reserve. It is marked TEST on the <a href="/record.html">record</a>, and it is a test of the money steps, not a finished objective.</p>
+<p style="margin-top:14px"><a class="btn rust" href="/collaborate.html">Bring us an objective <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 10 10 2M4 2h6v6"/></svg></a> &nbsp; <a class="btn" href="/record.html">See the record <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 10 10 2M4 2h6v6"/></svg></a></p>
+<div class="shead" style="margin-top:26px"><h2>Objectives on the public record</h2></div>
 <p class="pgp none">None yet. Objectives are given to members privately. When one is finished, its result is filed on <a href="/record.html">the record</a>.</p></section>
 </main>
 <footer>
@@ -56,6 +62,6 @@
   <div class="wrap fine"><span>Bixxville &middot; &copy; Land of Geb, LLC</span><span>Oh What A Vybe</span><span><a href="https://landofgeb.net" rel="noopener">Land of Geb</a></span><span>Star maps: Alexander Jamieson, A Celestial Atlas, 1822</span></div>
 </footer>
 <script src="/js/site.js" defer></script>
-
+<script src="/js/turn.js" defer></script>
 </body>
 </html>
