@@ -4,7 +4,13 @@
 (() => {
   const D = window.RMAP_DATA; if (!D) return;
   const CFG = { stx: { noun: 'sub-district', nouns: 'sub-districts', place: 'St. Croix', tour: 9, names: true, search: false, lbl: 'tract' },
-                fl: { noun: 'county', nouns: 'counties', place: 'Florida', tour: 10, names: false, search: true, lbl: 'tract' } };
+                fl: { noun: 'county', nouns: 'counties', place: 'Florida', tour: 10, names: false, search: true, lbl: 'tract' },
+                nyc: { noun: 'borough', nouns: 'boroughs', place: 'New York City', tour: 5, names: true, search: false, lbl: 'tract', who: 'U.S. Census Bureau boundaries',
+                       src_line: 'Boundaries: U.S. Census Bureau 2020 cartographic boundary files (county level, which are the five boroughs), simplified. Areas are land areas from those files.', src_size: 'Land area from the U.S. Census Bureau 2020 boundary files.' },
+                it: { noun: 'region', nouns: 'regions', place: 'Italy', tour: 10, names: false, search: false, lbl: 'tract', who: 'Natural Earth boundaries',
+                      src_line: 'Boundaries: Natural Earth admin-1 (public domain), simplified. The thin lines inside a region are its provinces. Regions are the 20 of Italy.', src_size: 'Land area measured from the simplified Natural Earth outlines, so it is close, not official.' },
+                pgh: { noun: 'neighborhood', nouns: 'neighborhoods', place: 'Pittsburgh', tour: 10, names: false, search: false, lbl: 'tract', who: 'City of Pittsburgh boundaries',
+                       src_line: 'Boundaries: City of Pittsburgh neighborhood boundaries, from the Western Pennsylvania Regional Data Center (open data), simplified.', src_size: 'Area from the City of Pittsburgh neighborhood file.' } };
   const MO = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
   const esc = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const ord = n => { const s = ['th', 'st', 'nd', 'rd'], v = n % 100; return n + (s[(v - 20) % 10] || s[v] || s[0]); };
@@ -22,7 +28,8 @@
 
   document.querySelectorAll('.rmap[data-map]').forEach(root => {
     const key = root.dataset.map, M = D[key], C = CFG[key]; if (!M || !C) return;
-    const U = M.units, total = U.reduce((s, u) => s + u.sqmi, 0), max = Math.max(...U.map(u => u.sqmi)), OZ = M.oz, WX = M.wx, MET = M.metrics;
+    const U = M.units, total = U.reduce((s, u) => s + u.sqmi, 0), max = Math.max(...U.map(u => u.sqmi)), OZ = M.oz || { tracts: [] }, WX = M.wx || [], MET = M.metrics || [];
+    const LY = LAYERS.filter(l => (l[0] !== 'life' || MET.length) && (l[0] !== 'zones' || OZ.tracts.length) && (l[0] !== 'wx' || WX.length));
     const rank = {}; [...U].sort((a, b) => b.sqmi - a.sqmi).forEach((u, i) => { rank[u.id] = i + 1; });
     const bySize = [...U].sort((a, b) => b.sqmi - a.sqmi);
     const byId = Object.fromEntries(U.map(u => [u.id, u]));
@@ -34,8 +41,8 @@
     let layer = 'line', met = 0, month = 0, sel = null, selT = null, selW = 0, names = C.names, tour = null, q = '';
 
     root.innerHTML = `
-      <div class="rm-head"><b>Broken down into ${U.length} ${C.nouns}</b><span>${C.place} &middot; U.S. Census Bureau boundaries</span></div>
-      <div class="rm-bar"><div class="rm-seg rm-layers" role="group" aria-label="Map layer">${LAYERS.map(l => `<button type="button" data-l="${l[0]}" aria-pressed="${l[0] === layer}">${l[1]}</button>`).join('')}</div></div>
+      <div class="rm-head"><b>Broken down into ${U.length} ${C.nouns}</b><span>${C.place} &middot; ${C.who || 'U.S. Census Bureau boundaries'}</span></div>
+      <div class="rm-bar"><div class="rm-seg rm-layers" role="group" aria-label="Map layer">${LY.map(l => `<button type="button" data-l="${l[0]}" aria-pressed="${l[0] === layer}">${l[1]}</button>`).join('')}</div></div>
       <div class="rm-bar rm-sub"></div>
       <svg class="rm-svg" viewBox="0 0 ${M.w} ${M.h}" role="img" aria-label="Map of ${C.place} by ${C.noun}">
         ${U.map((u, i) => `<path class="rm-u" data-id="${u.id}" d="${u.d}" style="--i:${i}"><title>${esc(u.name)}</title></path>`).join('')}
@@ -75,7 +82,7 @@
       $$('[data-l]').forEach(b => b.setAttribute('aria-pressed', b.dataset.l === layer));
       if (layer === 'life') { const lo = $('[data-lo]'), hi = $('[data-hi]'); if (lo) { lo.textContent = mfmt(m, mrange[m.k][0]); hi.textContent = mfmt(m, mrange[m.k][1]); const g = $('.rm-leg .g'); g.style.background = 'linear-gradient(90deg,#E6E7E8,#157954,#013B38)'; } }
       if (layer === 'wx') drawWx();
-      $('.rm-src').innerHTML = (layer === 'life' ? 'Lifestyle: ' + esc(M.lifesrc) + '. ' + esc(MET[met].label) + ': ' + esc(MET[met].sub) + '.' : SRC[layer]);
+      $('.rm-src').innerHTML = (layer === 'life' ? 'Lifestyle: ' + esc(M.lifesrc) + '. ' + esc(MET[met].label) + ': ' + esc(MET[met].sub) + '.' : (C['src_' + layer] || SRC[layer]));
     };
     const drawWx = () => { $$('.rm-pin').forEach((g, i) => { const w = WX[i]; g.querySelector('circle').style.fill = tcol(w.hi[month]); g.querySelector('text').textContent = Math.round(w.hi[month]); g.classList.toggle('sel', i === selW); }); };
     const cardU = u => { const m = MET[met];
