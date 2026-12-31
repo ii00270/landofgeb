@@ -1,50 +1,50 @@
 {
- "updated": "2026-12-31T16:55:57Z",
+ "updated": "2026-12-31T22:27:38Z",
  "items": [
   {
    "id": "gold",
    "label": "Gold",
    "unit": "per oz",
    "dp": 2,
-   "price": 3581.8,
-   "change": 1.3640479963776395,
-   "at": "2026-12-31T16:04:51Z"
+   "price": 3588.9,
+   "change": 1.5649762282091968,
+   "at": "2026-12-31T21:59:55Z"
   },
   {
    "id": "silver",
    "label": "Silver",
    "unit": "per oz",
    "dp": 2,
-   "price": 42.595,
-   "change": 4.993960906110567,
-   "at": "2026-12-31T16:04:57Z"
+   "price": 42.54,
+   "change": 4.858389410633726,
+   "at": "2026-12-31T21:59:58Z"
   },
   {
    "id": "btc",
    "label": "Bitcoin",
    "unit": "BTC",
    "dp": 0,
-   "price": 49056.0,
-   "change": 0.7995215629855976,
-   "at": "2026-12-31T16:55:57Z"
+   "price": 49607.0,
+   "change": -0.14836613723296072,
+   "at": "2026-12-31T22:27:38Z"
   },
   {
    "id": "xrp",
    "label": "XRP",
    "unit": "XRP",
    "dp": 4,
-   "price": 0.734607,
-   "change": -1.6851405754719533,
-   "at": "2026-12-31T16:55:57Z"
+   "price": 0.743837,
+   "change": -1.4816170787177216,
+   "at": "2026-12-31T22:27:38Z"
   },
   {
    "id": "hbar",
    "label": "HBAR",
    "unit": "HBAR",
    "dp": 4,
-   "price": 0.04304661,
-   "change": -3.5123317377311523,
-   "at": "2026-12-31T16:55:57Z"
+   "price": 0.0434384,
+   "change": -3.8550149159916365,
+   "at": "2026-12-31T22:27:38Z"
   }
  ],
  "sources": "Gold and silver: futures from Yahoo Finance, showing the last trade while markets are closed. Crypto: CoinGecko. Change is since the previous close (futures) or over 24 hours (crypto)."
