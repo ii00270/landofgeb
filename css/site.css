@@ -963,3 +963,18 @@ body.pd-open{overflow:hidden}
   .hm-play .hm-step{width:34px;height:34px}
   .hm-leg{flex:1 1 100%;order:3;margin-left:0}
 }
+
+/* ── Phone: the section tabs fold into a hamburger (1 Jan 2027) ── */
+.osburger{display:none}
+@media (max-width:640px){
+  .osburger{display:inline-flex;flex-direction:column;justify-content:center;gap:4px;width:36px;height:36px;padding:0 9px;border-radius:12px;background:transparent;border:1px solid var(--hair);cursor:pointer;-webkit-tap-highlight-color:transparent}
+  .osburger i{display:block;height:2px;border-radius:2px;background:var(--ink);transition:transform .2s,opacity .2s}
+  .osbar.open .osburger i:nth-child(1){transform:translateY(6px) rotate(45deg)}
+  .osbar.open .osburger i:nth-child(2){opacity:0}
+  .osbar.open .osburger i:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+  .ostabs{display:none}
+  .osbar.open .ostabs{display:block}
+  .ostabs .wrap{flex-direction:column;align-items:stretch;gap:4px;overflow:visible;padding-block:10px 14px}
+  .ostab{display:block;padding:12px 14px;font-size:13px;letter-spacing:.08em;border-radius:12px}
+  .ostab.cta{margin:6px 0 0;text-align:center}
+}

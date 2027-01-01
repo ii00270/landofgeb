@@ -1,5 +1,14 @@
 // Bixxville: today's date in the top strip, share buttons, project filter. No tracking, no libraries.
 (() => {
+  // phone menu: the hamburger opens and closes the section tabs
+  const bar = document.querySelector('.osbar'), burger = document.querySelector('.osburger');
+  if (bar && burger) {
+    const set = o => { bar.classList.toggle('open', o); burger.setAttribute('aria-expanded', o ? 'true' : 'false'); };
+    burger.addEventListener('click', () => set(!bar.classList.contains('open')));
+    document.addEventListener('keydown', ev => { if (ev.key === 'Escape') set(false); });
+    document.addEventListener('click', ev => { if (!bar.contains(ev.target)) set(false); });
+  }
+
   const d = document.getElementById('today');
   if (d) {
     const t = new Date();
