@@ -1,5 +1,18 @@
 // Bixxville: today's date in the top strip, share buttons, project filter. No tracking, no libraries.
 (() => {
+  // shows: mark what is on today (Atlantic Standard Time, UTC-4) and filter the feed
+  const feed = document.getElementById('feed');
+  if (feed) {
+    const ast = new Date(Date.now() - 4 * 3600 * 1000), code = ['SU', 'MO', 'TU', 'WE', 'TH', 'FR', 'SA'][ast.getUTCDay()];
+    const cards = [...feed.querySelectorAll('.show')];
+    cards.forEach(c => { if ((c.dataset.days || '').split(',').includes(code)) { c.dataset.today = '1'; const p = c.querySelector('.today'); if (p) p.hidden = false; } });
+    document.querySelectorAll('.shchip').forEach(b => b.addEventListener('click', () => {
+      document.querySelectorAll('.shchip').forEach(x => x.classList.toggle('on', x === b));
+      let n = 0; cards.forEach(c => { const show = b.dataset.f === 'all' || c.dataset.today === '1'; c.hidden = !show; if (show) n++; });
+      const none = document.getElementById('sh-none'); if (none) none.hidden = n > 0;
+    }));
+  }
+
   // phone menu: the hamburger opens and closes the section tabs
   const bar = document.querySelector('.osbar'), burger = document.querySelector('.osburger');
   if (bar && burger) {
