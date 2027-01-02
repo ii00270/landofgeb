@@ -495,6 +495,9 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 
 /* ── Record home, 27 Dec 2026 ── */
 html,body{max-width:100%;overflow-x:hidden}
+/* iPhone browsers (WebKit) lose the sticky top bar, and with it the hamburger, when html and body both scroll-clip with overflow hidden.
+   `clip` hides the overflow without making a scroll container, so the bar stays put. (2 Jan 2027) */
+@supports (overflow:clip){html,body{overflow-x:clip}}
 .hero2{text-align:center;padding-block:clamp(26px,5vw,64px) clamp(14px,2.4vw,26px)}
 .hero2 .kick{justify-content:center}
 .hero2 h1{font-size:clamp(34px,7vw,92px);font-weight:400;line-height:.95;letter-spacing:-.02em;text-transform:uppercase;margin:12px 0 14px}
